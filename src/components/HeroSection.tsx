@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline'
 import { Article } from '@/types'
+import Avatar from '@/components/Avatar'
 import { format } from 'date-fns'
 
 interface HeroSectionProps {
@@ -46,13 +47,14 @@ export default function HeroSection({ articles }: HeroSectionProps) {
   const currentArticle = articles[currentSlide]
 
   return (
-    <section className="relative h-[60vh] md:h-[70vh] overflow-hidden">
+    <section className="relative flex min-h-[60vh] flex-col overflow-hidden md:min-h-[70vh]">
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
           src={currentArticle.featuredImage}
           alt={currentArticle.imageAlt}
           fill
+          style={{ objectPosition: currentArticle.imagePosition }}
           className="object-cover transition-opacity duration-500"
           priority
         />
@@ -60,95 +62,99 @@ export default function HeroSection({ articles }: HeroSectionProps) {
       </div>
 
       {/* Content Overlay */}
-      <div className="relative h-full flex items-end">
-        <div className="container-magazine pb-12 md:pb-16">
-          <div className="max-w-3xl text-white">
-            {/* Category Badge */}
-            <Link
-              href={`/category/${currentArticle.category.slug}`}
-              className="inline-block bg-primary-red text-white px-4 py-2 text-sm font-medium uppercase tracking-wide mb-4 hover:bg-red-700 transition-colors"
-            >
-              {currentArticle.category.name}
-            </Link>
+      <div className="container-magazine relative flex w-full flex-1 flex-col justify-end gap-6 pb-6 pt-12 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-10">
+        {/* Slides share one grid cell, so the section keeps the height of the tallest one. */}
+        <div className="grid max-w-3xl items-end text-white">
+          {articles.map((article, index) => {
+            const isCurrent = index === currentSlide
+            const Heading = isCurrent ? 'h1' : 'div'
 
-            {/* Title */}
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-4">
-              <Link
-                href={`/articles/${currentArticle.slug}`}
-                className="hover:text-gray-200 transition-colors"
+            return (
+              <div
+                key={article.id}
+                className={`col-start-1 row-start-1 ${isCurrent ? '' : 'invisible'}`}
               >
-                {currentArticle.title}
-              </Link>
-            </h1>
+                {/* Category Badge */}
+                <Link
+                  href={`/category/${article.category.slug}`}
+                  className="inline-block bg-primary-red text-white px-4 py-2 text-sm font-medium uppercase tracking-wide mb-4 hover:bg-red-700 transition-colors"
+                >
+                  {article.category.name}
+                </Link>
 
-            {/* Excerpt */}
-            <p className="text-lg md:text-xl text-gray-200 leading-relaxed mb-6 max-w-2xl">
-              {currentArticle.excerpt}
-            </p>
+                {/* Title */}
+                <Heading className="text-3xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-4">
+                  <Link
+                    href={`/articles/${article.slug}`}
+                    className="hover:text-gray-200 transition-colors"
+                  >
+                    {article.title}
+                  </Link>
+                </Heading>
 
-            {/* Meta Information */}
-            <div className="flex items-center space-x-6 text-sm text-gray-300">
-              <div className="flex items-center space-x-2">
-                {currentArticle.author.avatar && (
-                  <Image
-                    src={currentArticle.author.avatar}
-                    alt={currentArticle.author.name}
-                    width={32}
-                    height={32}
-                    className="rounded-full"
-                  />
-                )}
-                <span>By {currentArticle.author.name}</span>
+                {/* Excerpt */}
+                <p className="text-lg md:text-xl text-gray-200 leading-relaxed mb-6 max-w-2xl">
+                  {article.excerpt}
+                </p>
+
+                {/* Meta Information */}
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-300">
+                  <div className="flex items-center space-x-2">
+                    <Avatar name={article.author.name} src={article.author.avatar} size={32} />
+                    <span>By {article.author.name}</span>
+                  </div>
+                  <time dateTime={article.publishedAt}>
+                    {format(new Date(article.publishedAt), 'MMMM d, yyyy')}
+                  </time>
+                  <span>{article.readTime} min read</span>
+                </div>
               </div>
-              <time dateTime={currentArticle.publishedAt}>
-                {format(new Date(currentArticle.publishedAt), 'MMMM d, yyyy')}
-              </time>
-              <span>{currentArticle.readTime} min read</span>
-            </div>
-          </div>
+            )
+          })}
         </div>
-      </div>
 
-      {/* Navigation Controls */}
-      {articles.length > 1 && (
-        <>
-          {/* Arrow Navigation */}
-          <button
-            onClick={goToPrevious}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 hover:bg-opacity-75 text-white p-2 transition-all duration-200"
-            aria-label="Previous article"
-          >
-            <ChevronLeftIcon className="h-6 w-6" />
-          </button>
-          <button
-            onClick={goToNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 hover:bg-opacity-75 text-white p-2 transition-all duration-200"
-            aria-label="Next article"
-          >
-            <ChevronRightIcon className="h-6 w-6" />
-          </button>
-
-          {/* Dot Indicators */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2">
-            {articles.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => goToSlide(index)}
-                className={`w-3 h-3 rounded-full transition-all duration-200 ${
-                  index === currentSlide
-                    ? 'bg-white'
-                    : 'bg-white bg-opacity-50 hover:bg-opacity-75'
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-              />
-            ))}
+        {/* Navigation Controls */}
+        {articles.length > 1 && (
+          <div className="flex flex-shrink-0 items-center justify-between gap-2">
+            <button
+              onClick={goToPrevious}
+              className="bg-black bg-opacity-50 hover:bg-opacity-75 text-white p-2.5 transition-all duration-200"
+              aria-label="Previous article"
+            >
+              <ChevronLeftIcon className="h-6 w-6" />
+            </button>
+            {/* Dots, where the thumbnails are hidden */}
+            <div className="flex lg:hidden">
+              {articles.map((article, index) => (
+                <button
+                  key={article.id}
+                  onClick={() => goToSlide(index)}
+                  className="p-2"
+                  aria-label={`Go to slide ${index + 1}`}
+                  aria-current={index === currentSlide}
+                >
+                  <span
+                    className={`block h-3 w-3 rounded-full ${
+                      index === currentSlide ? 'bg-white' : 'bg-white bg-opacity-50'
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={goToNext}
+              className="bg-black bg-opacity-50 hover:bg-opacity-75 text-white p-2.5 transition-all duration-200"
+              aria-label="Next article"
+            >
+              <ChevronRightIcon className="h-6 w-6" />
+            </button>
           </div>
-        </>
-      )}
+        )}
+      </div>
 
       {/* Thumbnail Navigation (Desktop) */}
       {articles.length > 1 && (
-        <div className="hidden lg:block absolute bottom-0 left-0 right-0 bg-black bg-opacity-75">
+        <div className="relative hidden bg-black lg:block bg-opacity-75">
           <div className="container-magazine py-4">
             <div className="flex space-x-4 overflow-x-auto">
               {articles.map((article, index) => (

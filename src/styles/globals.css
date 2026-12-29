@@ -81,46 +81,152 @@
     @apply my-8;
   }
   
-  .ad-placeholder {
-    @apply relative bg-gray-100 border-2 border-dashed border-gray-300 flex flex-col items-center justify-center;
-    position: relative;
+  /* RowHome promos that fill the ad slots, one layout per ad size */
+  .promo {
+    @apply flex overflow-hidden bg-primary-black text-white no-underline;
+    max-width: 100%;
   }
   
-  .ad-label {
-    @apply absolute top-2 left-2 text-xs font-medium text-gray-500 uppercase tracking-wide;
-    font-size: 10px;
-    letter-spacing: 0.5px;
+  .promo-image {
+    @apply relative block flex-shrink-0 overflow-hidden;
   }
   
-  .ad-content {
-    @apply flex flex-col items-center justify-center gap-2 text-gray-400;
+  .promo-body {
+    @apply flex min-w-0 flex-1 flex-col items-start justify-center;
   }
   
-  .ad-size-badge {
-    @apply text-sm font-semibold;
+  .promo-label {
+    @apply mb-1 text-xs text-gray-400;
   }
   
-  .ad-position-badge {
-    @apply text-xs text-gray-500;
+  .promo-headline {
+    @apply font-serif font-bold leading-tight;
   }
   
-  /* Responsive ad adjustments */
-  @media (max-width: 768px) {
-    .ad-placeholder {
-      @apply w-full max-w-full;
-    }
-    
-    .ad-container {
-      @apply px-4;
-    }
+  .promo-text {
+    @apply text-sm text-gray-300;
   }
   
-  /* Responsive size handling */
-  @media (max-width: 1024px) {
-    .ad-placeholder[style*="728px"] {
-      width: 100% !important;
-      max-width: 728px;
-    }
+  .promo-cta {
+    @apply bg-white px-4 py-2 text-sm font-medium text-primary-black transition-colors duration-200;
+  }
+  
+  .promo:hover .promo-cta {
+    @apply bg-primary-red text-white;
+  }
+  
+  .promo-300x250 {
+    @apply flex-col;
+    width: 300px;
+    height: 250px;
+  }
+  
+  .promo-300x250 .promo-image {
+    height: 118px;
+  }
+  
+  .promo-300x250 .promo-body {
+    @apply px-4 py-2;
+  }
+  
+  .promo-300x250 .promo-label {
+    @apply hidden;
+  }
+  
+  .promo-300x250 .promo-headline {
+    @apply mb-1 text-lg;
+  }
+  
+  .promo-300x250 .promo-text {
+    @apply mb-2 text-xs;
+  }
+  
+  .promo-300x250 .promo-cta {
+    @apply px-3 py-1 text-xs;
+  }
+  
+  .promo-300x600 {
+    @apply flex-col;
+    width: 300px;
+    height: 600px;
+  }
+  
+  .promo-300x600 .promo-image {
+    height: 350px;
+  }
+  
+  .promo-300x600 .promo-body {
+    @apply px-6;
+  }
+  
+  .promo-300x600 .promo-headline {
+    @apply mb-2 text-2xl;
+  }
+  
+  .promo-300x600 .promo-text {
+    @apply mb-5;
+  }
+  
+  .promo-728x90 {
+    width: 728px;
+    height: 90px;
+  }
+  
+  .promo-728x90 .promo-image {
+    width: 150px;
+  }
+  
+  .promo-728x90 .promo-body {
+    @apply relative pl-5 pr-44;
+  }
+  
+  .promo-728x90 .promo-headline {
+    @apply text-xl;
+  }
+  
+  .promo-728x90 .promo-cta {
+    @apply absolute right-5 top-1/2 -translate-y-1/2;
+  }
+  
+  .promo-320x50 {
+    width: 320px;
+    height: 50px;
+  }
+  
+  .promo-320x50 .promo-body {
+    @apply flex-row items-center justify-between gap-3 px-3;
+  }
+  
+  .promo-320x50 .promo-headline {
+    @apply text-sm;
+  }
+  
+  .promo-320x50 .promo-text {
+    @apply hidden;
+  }
+  
+  .promo-320x50 .promo-cta {
+    @apply flex-shrink-0 px-2 py-1 text-xs;
+  }
+  
+  .promo-responsive {
+    @apply w-full flex-col md:flex-row;
+  }
+  
+  .promo-responsive .promo-image {
+    @apply h-48 w-full md:h-72 md:w-1/2;
+  }
+  
+  .promo-responsive .promo-body {
+    @apply p-6 md:p-10;
+  }
+  
+  .promo-responsive .promo-headline {
+    @apply mb-3 text-2xl md:text-3xl;
+  }
+  
+  .promo-responsive .promo-text {
+    @apply mb-6 text-base;
   }
 }
 

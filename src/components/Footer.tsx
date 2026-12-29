@@ -3,8 +3,7 @@ import {
   FacebookIcon, 
   TwitterIcon, 
   InstagramIcon, 
-  LinkedinIcon,
-  MailIcon 
+  YoutubeIcon,
 } from 'lucide-react'
 
 const footerNavigation = {
@@ -37,23 +36,23 @@ const footerNavigation = {
 const socialLinks = [
   {
     name: 'Facebook',
-    href: 'https://facebook.com/phillyrowhome',
+    href: 'https://www.facebook.com/PhiladelphiaRowHomeMagazine',
     icon: FacebookIcon,
   },
   {
     name: 'Twitter',
-    href: 'https://twitter.com/phillyrowhome',
+    href: 'https://twitter.com/RowHomeMag',
     icon: TwitterIcon,
   },
   {
     name: 'Instagram',
-    href: 'https://instagram.com/phillyrowhome',
+    href: 'https://www.instagram.com/rowhomemag',
     icon: InstagramIcon,
   },
   {
-    name: 'LinkedIn',
-    href: 'https://linkedin.com/company/phillyrowhome',
-    icon: LinkedinIcon,
+    name: 'YouTube',
+    href: 'https://www.youtube.com/@RowhomeMagazine',
+    icon: YoutubeIcon,
   },
 ]
 

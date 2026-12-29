@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Bars3Icon, XMarkIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline'
-import { UserIcon } from '@heroicons/react/24/solid'
 
 const mainNavigation = [
   { name: 'Events', href: '/events' },
@@ -47,13 +46,6 @@ export default function Header() {
               className="text-xs text-gray-400 hover:text-white transition-colors"
             >
               Subscribe
-            </Link>
-            <Link
-              href="/login"
-              className="flex items-center space-x-1 text-xs text-gray-400 hover:text-white transition-colors"
-            >
-              <UserIcon className="h-4 w-4" />
-              <span>Login</span>
             </Link>
           </div>
         </div>

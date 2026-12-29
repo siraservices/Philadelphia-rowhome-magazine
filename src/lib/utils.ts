@@ -1,4 +1,5 @@
 import { type ClassValue, clsx } from 'clsx'
+import { format, parseISO } from 'date-fns'
 
 export function cn(...inputs: ClassValue[]) {
   return clsx(inputs)
@@ -82,4 +83,11 @@ export function getImageDimensions(layout: string): { width: number; height: num
     default:
       return { width: 600, height: 400 }
   }
+}
+
+// Dates like 2027-01-24 are read as local days, so they never slip back a day.
+export function formatEventDates(date: string, endDate?: string): string {
+  const start = format(parseISO(date), 'MMM d, yyyy')
+  if (!endDate) return start
+  return `${format(parseISO(date), 'MMM d')} – ${format(parseISO(endDate), 'MMM d, yyyy')}`
 }

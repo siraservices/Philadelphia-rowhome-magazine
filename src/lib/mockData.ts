@@ -1,34 +1,12 @@
 import { Article, Author, Category, Event } from '@/types'
+import { stories } from '@/lib/stories'
+import { calculateReadTime } from '@/lib/utils'
 
 export const authors: Author[] = [
   {
-    id: '1',
-    name: 'Sarah Mitchell',
-    bio: 'Food and culture writer covering Philadelphia neighborhoods',
-    avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face',
-    socialLinks: {
-      twitter: '@sarahmitchell',
-      instagram: '@sarahmitchell_food',
-    },
-  },
-  {
-    id: '2',
-    name: 'Marcus Johnson',
-    bio: 'Real estate expert and community advocate',
-    avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
-    socialLinks: {
-      linkedin: 'marcus-johnson-realestate',
-    },
-  },
-  {
-    id: '3',
-    name: 'Elena Rodriguez',
-    bio: 'Arts and entertainment correspondent',
-    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop&crop=face',
-    socialLinks: {
-      twitter: '@elenaarts',
-      instagram: '@elena_philly_arts',
-    },
+    id: 'staff',
+    name: 'RowHome Staff',
+    bio: 'Stories from the Philadelphia RowHome Magazine team',
   },
 ]
 
@@ -42,145 +20,212 @@ export const categories: Category[] = [
   { id: '7', name: 'Weddings', slug: 'weddings', color: '#7FADA9' },
 ]
 
-export const mockArticles: Article[] = [
+const articleDetails: Omit<Article, 'content' | 'readTime'>[] = [
   {
     id: '1',
     title: 'Skinny CHEESESTEAKS: A Healthier Take on Philly\'s Classic',
     slug: 'skinny-cheesesteaks-healthier-philly-classic',
-    excerpt: 'Local chef reimagines the iconic Philadelphia cheesesteak with fresh, lighter ingredients while maintaining all the flavor that makes it a city staple.',
-    content: 'Full article content would go here...',
-    featuredImage: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=600&fit=crop',
-    imageAlt: 'Healthy cheesesteak with vegetables',
-    imageCredit: 'Photo by John Smith',
+    excerpt: 'Leaner beef, more vegetables and sharper cheese: how to make a lighter version of the city\'s favorite sandwich at home without losing what makes it great.',
+    featuredImage: '/images/stories/cheesesteak.jpg',
+    imageAlt: 'Cheesesteak with peppers, onions and arugula on a seeded roll',
+    imageCredit: 'AI-generated image',
     author: authors[0],
     category: categories[0],
     tags: ['food', 'health', 'philadelphia', 'cheesesteak'],
-    publishedAt: '2024-01-15T10:00:00Z',
+    publishedAt: '2026-12-29T15:00:00Z',
     featured: true,
-    readTime: 5,
     status: 'published',
   },
   {
     id: '2',
     title: 'A TRIBUTE TO FAMILY TRADITIONS: Passing Down Stories Through Food',
     slug: 'tribute-family-traditions-food-stories',
-    excerpt: 'Three generations of Philadelphia families share how recipes and cooking traditions keep their heritage alive in the modern city.',
-    content: 'Full article content would go here...',
-    featuredImage: 'https://images.unsplash.com/photo-1577303935007-0d306ee4ea10?w=800&h=600&fit=crop',
-    imageAlt: 'Multi-generational family cooking together',
-    imageCredit: 'Photo by Maria Garcia',
+    excerpt: 'Family recipes keep heritage alive in Philadelphia kitchens. Here is why they matter, and how to save yours before the index card fades.',
+    featuredImage: '/images/stories/family-kitchen.jpg',
+    imagePosition: '50% 12%',
+    imageAlt: 'A grandmother, mother and adult granddaughter rolling gnocchi at a kitchen table',
+    imageCredit: 'AI-generated image',
     author: authors[0],
     category: categories[3],
     tags: ['family', 'tradition', 'culture', 'food'],
-    publishedAt: '2024-01-14T14:30:00Z',
+    publishedAt: '2026-12-28T15:00:00Z',
     featured: true,
-    readTime: 8,
     status: 'published',
   },
   {
     id: '3',
     title: 'The Rise of Boutique Real Estate in Fishtown',
     slug: 'boutique-real-estate-fishtown-rise',
-    excerpt: 'How former industrial spaces are being transformed into unique residential properties that attract young professionals and artists.',
-    content: 'Full article content would go here...',
-    featuredImage: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop',
-    imageAlt: 'Modern loft apartment in converted warehouse',
-    imageCredit: 'Photo by Architectural Digest',
-    author: authors[1],
+    excerpt: 'Former industrial buildings are finding new life as small, distinctive homes. What draws people to them, and what to check before you buy.',
+    featuredImage: '/images/stories/loft.jpg',
+    imageAlt: 'Loft apartment with brick walls, timber beams and tall factory windows',
+    imageCredit: 'AI-generated image',
+    author: authors[0],
     category: categories[1],
     tags: ['real-estate', 'fishtown', 'development', 'architecture'],
-    publishedAt: '2024-01-13T09:15:00Z',
+    publishedAt: '2026-12-27T15:00:00Z',
     featured: false,
-    readTime: 6,
     status: 'published',
   },
   {
     id: '4',
     title: 'Street Art Renaissance: Murals Transforming Philadelphia',
     slug: 'street-art-renaissance-murals-philadelphia',
-    excerpt: 'Exploring the vibrant mural scene that has made Philadelphia one of the world\'s premier street art destinations.',
-    content: 'Full article content would go here...',
-    featuredImage: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&h=600&fit=crop',
-    imageAlt: 'Colorful mural on Philadelphia building',
-    imageCredit: 'Photo by Street Art Collective',
-    author: authors[2],
+    excerpt: 'How an effort to clean up graffiti helped turn Philadelphia\'s blank rowhome walls into a citywide gallery, and how to go see it.',
+    featuredImage: '/images/stories/mural.jpg',
+    imageAlt: 'Mural of flowers and birds on the side of a brick rowhome',
+    imageCredit: 'AI-generated image',
+    author: authors[0],
     category: categories[2],
     tags: ['art', 'murals', 'culture', 'community'],
-    publishedAt: '2024-01-12T16:45:00Z',
+    publishedAt: '2026-12-26T15:00:00Z',
     featured: false,
-    readTime: 7,
     status: 'published',
   },
   {
     id: '5',
     title: 'Small Business Spotlight: Coffee Roasters Leading the Local Movement',
     slug: 'small-business-coffee-roasters-local-movement',
-    excerpt: 'Meet the entrepreneurs behind Philadelphia\'s thriving independent coffee scene and learn how they\'re building community one cup at a time.',
-    content: 'Full article content would go here...',
-    featuredImage: 'https://images.unsplash.com/photo-1495774856032-8b90bbb32b32?w=800&h=600&fit=crop',
-    imageAlt: 'Coffee roasting equipment in local cafe',
-    imageCredit: 'Photo by Coffee Culture Magazine',
+    excerpt: 'What small-batch roasters really do, why they matter to a neighborhood, and how to be a better coffee customer.',
+    featuredImage: '/images/stories/coffee-roaster.jpg',
+    imagePosition: '50% 8%',
+    imageAlt: 'A coffee roaster checking beans in the cooling tray of a drum roaster',
+    imageCredit: 'AI-generated image',
     author: authors[0],
     category: categories[4],
     tags: ['business', 'coffee', 'entrepreneurship', 'local'],
-    publishedAt: '2024-01-11T11:20:00Z',
+    publishedAt: '2026-12-25T15:00:00Z',
     featured: false,
-    readTime: 4,
     status: 'published',
   },
   {
     id: '6',
     title: 'Wellness Wednesday: Yoga Studios Bringing Zen to Urban Living',
     slug: 'wellness-yoga-studios-zen-urban-living',
-    excerpt: 'Discover how Philadelphia\'s yoga community is creating peaceful spaces for mindfulness and wellness in the heart of the city.',
-    content: 'Full article content would go here...',
-    featuredImage: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&h=600&fit=crop',
-    imageAlt: 'Yoga class in modern studio with city view',
-    imageCredit: 'Photo by Wellness Weekly',
-    author: authors[2],
+    excerpt: 'Curious about yoga but never made it through the door? A beginner\'s guide to finding a quiet hour in a loud city.',
+    featuredImage: '/images/stories/yoga.jpg',
+    imagePosition: '50% 22%',
+    imageAlt: 'Five adults seated on yoga mats in a brick-walled studio',
+    imageCredit: 'AI-generated image',
+    author: authors[0],
     category: categories[5],
     tags: ['health', 'wellness', 'yoga', 'mindfulness'],
-    publishedAt: '2024-01-10T08:00:00Z',
+    publishedAt: '2026-12-24T15:00:00Z',
     featured: false,
-    readTime: 5,
+    status: 'published',
+  },
+  {
+    id: '7',
+    title: 'The Stoop Wedding: Getting Married on Your Own Block',
+    slug: 'stoop-wedding-getting-married-on-your-block',
+    excerpt: 'Marble steps, string lights and neighbors who already feel like family. How to plan a wedding on a South Philadelphia block, from the license to the cleanup.',
+    featuredImage: '/images/stories/wedding-stoop.jpg',
+    imagePosition: '50% 12%',
+    imageAlt: 'Newlyweds laughing on the marble steps of a brick rowhome as neighbors applaud',
+    imageCredit: 'AI-generated image',
+    author: authors[0],
+    category: categories[6],
+    tags: ['weddings', 'south-philadelphia', 'planning', 'neighborhood'],
+    publishedAt: '2026-12-23T15:00:00Z',
+    featured: false,
+    status: 'published',
+  },
+  {
+    id: '8',
+    title: 'The Cookie Tray: A South Philly Wedding Tradition',
+    slug: 'south-philly-wedding-cookie-tray',
+    excerpt: 'The cake gets the photograph, but the cookies get eaten. What to put on the tray, how many to make, and how to share the baking.',
+    featuredImage: '/images/stories/wedding-table.jpg',
+    imageAlt: 'Reception table with candles, flowers and a large tray of Italian cookies',
+    imageCredit: 'AI-generated image',
+    author: authors[0],
+    category: categories[6],
+    tags: ['weddings', 'food', 'tradition', 'baking'],
+    publishedAt: '2026-12-22T15:00:00Z',
+    featured: false,
     status: 'published',
   },
 ]
 
-export const mockEvents: Event[] = [
+export const mockArticles: Article[] = articleDetails.map((article) => ({
+  ...article,
+  content: stories[article.slug],
+  readTime: calculateReadTime(stories[article.slug]),
+}))
+
+// Real public events. Details were checked on the official pages on December 29, 2026.
+export const events: Event[] = [
   {
-    id: '1',
-    title: 'First Friday Art Walk',
-    description: 'Monthly art gallery hop through Old City featuring local artists and new exhibitions.',
-    date: '2024-02-02',
-    time: '6:00 PM - 10:00 PM',
-    location: 'Old City Arts District',
-    image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop',
-    category: 'Arts',
-    ticketUrl: 'https://example.com/tickets',
+    id: 'mummers-parade-2027',
+    title: 'Mummers Parade',
+    description: 'String bands, comics and fancy costumes strut down Broad Street on New Year\'s Day.',
+    details: [
+      'The parade starts at City Hall at 9 a.m. and heads south on Broad Street to Washington Avenue. It usually wraps up around 7 p.m.',
+      'Watching from the street is free. Seats in the City Hall viewing area need a ticket, and so do the Fancy Brigade Finale shows at the Pennsylvania Convention Center at 11:30 a.m. and 5 p.m.',
+      'Broad Street closes to traffic along the route, so take SEPTA if you can. Trains and buses run on a Sunday schedule on New Year\'s Day.',
+    ],
+    date: '2027-01-01',
+    time: '9 a.m. to about 7 p.m.',
+    location: 'Broad Street, City Hall to Washington Avenue',
+    image: '/images/sections/rowhomes-morning.jpg',
+    imageAlt: 'Brick rowhomes with painted doors and marble steps',
+    url: 'https://www.visitphilly.com/things-to-do/events/the-mummers-parade/',
+    category: 'Community',
   },
   {
-    id: '2',
-    title: 'Philadelphia Restaurant Week',
-    description: 'Special prix fixe menus at the city\'s top restaurants.',
-    date: '2024-02-15',
-    time: 'All Day',
-    location: 'Citywide',
-    image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=300&fit=crop',
+    id: 'restaurant-week-winter-2027',
+    title: 'Center City District Restaurant Week',
+    description: 'Two weeks of fixed-price lunches and dinners at restaurants across Center City.',
+    details: [
+      'Three-course dinners are $45 or $60, and two-course lunches are $20.',
+      'Menus and days vary by restaurant, and some don\'t take part on Saturdays. Check the official list before you book.',
+    ],
+    date: '2027-01-24',
+    endDate: '2027-02-06',
+    time: 'Lunch and dinner, varies by restaurant',
+    location: 'Center City',
+    image: '/images/events/restaurant.jpg',
+    imageAlt: 'Diners at candlelit tables beside a brick wall',
+    url: 'https://centercityphila.org/explore-center-city/ccd-restaurant-week',
     category: 'Food',
   },
   {
-    id: '3',
-    title: 'Real Estate Market Update Seminar',
-    description: 'Expert panel discussion on Philadelphia\'s current real estate trends and opportunities.',
-    date: '2024-02-20',
-    time: '7:00 PM - 9:00 PM',
-    location: 'Center City Conference Center',
-    image: 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&h=300&fit=crop',
-    category: 'Business',
-    ticketUrl: 'https://example.com/tickets',
+    id: 'first-friday-february-2027',
+    title: 'First Friday in Old City',
+    description: 'Old City galleries and shops stay open late on the first Friday of every month.',
+    details: [
+      'Galleries open their doors for new exhibitions, and many shops and restaurants run special programs.',
+      'Hours vary by venue. The Old City District lists what\'s on each month.',
+    ],
+    date: '2027-02-05',
+    time: 'Evening, hours vary by venue',
+    location: 'Old City',
+    image: '/images/events/gallery-night.jpg',
+    imageAlt: 'Visitors looking at paintings in a gallery',
+    url: 'https://www.oldcitydistrict.org/first-friday',
+    category: 'Arts',
   },
 ]
+
+// Events that haven't finished yet, by the date in Philadelphia.
+export function getUpcomingEvents(): Event[] {
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })
+  return events
+    .filter((event) => (event.endDate ?? event.date) >= today)
+    .sort((a, b) => a.date.localeCompare(b.date))
+}
+
+export function getArticlesByTag(tag: string): Article[] {
+  return mockArticles.filter((article) => article.tags.includes(tag))
+}
+
+export function getArticlesByAuthor(authorId: string): Article[] {
+  return mockArticles.filter((article) => article.author.id === authorId)
+}
+
+export function getAllTags(): string[] {
+  return Array.from(new Set(mockArticles.flatMap((article) => article.tags))).sort()
+}
 
 export function getFeaturedArticles(): Article[] {
   return mockArticles.filter(article => article.featured)

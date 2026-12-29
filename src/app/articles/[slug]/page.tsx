@@ -6,7 +6,6 @@ import {
   CalendarIcon, 
   ClockIcon, 
   ShareIcon, 
-  UserIcon,
   TagIcon 
 } from '@heroicons/react/24/outline'
 import { 
@@ -18,6 +17,8 @@ import {
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ArticleCard from '@/components/ArticleCard'
+import Avatar from '@/components/Avatar'
+import StoryBody from '@/components/StoryBody'
 import { mockArticles, getLatestArticles } from '@/lib/mockData'
 
 interface ArticlePageProps {
@@ -91,19 +92,11 @@ export default function ArticlePage({ params }: ArticlePageProps) {
                   href={`/authors/${article.author.id}`}
                   className="flex items-center space-x-3 hover:text-primary-red transition-colors"
                 >
-                  {article.author.avatar ? (
-                    <Image
-                      src={article.author.avatar}
-                      alt={article.author.name}
-                      width={48}
-                      height={48}
-                      className="rounded-full"
-                    />
-                  ) : (
-                    <div className="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center">
-                      <UserIcon className="h-6 w-6 text-gray-500" />
-                    </div>
-                  )}
+                  <Avatar
+                    name={article.author.name}
+                    src={article.author.avatar}
+                    size={48}
+                  />
                   <div>
                     <div className="font-medium">{article.author.name}</div>
                     {article.author.bio && (
@@ -167,40 +160,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
             </div>
 
             {/* Article Content */}
-            <div className="prose prose-lg max-w-none">
-              <p className="lead">
-                This is where the full article content would be displayed. In a real application, 
-                this would be rendered from a rich text editor or markdown content. The content 
-                would include paragraphs, headings, images, quotes, and other rich media elements.
-              </p>
-              
-              <h2>A Sample Heading</h2>
-              
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor 
-                incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis 
-                nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-              </p>
-              
-              <blockquote className="border-l-4 border-primary-red pl-6 italic text-xl my-8">
-                "Philadelphia is a city where tradition meets innovation, where every neighborhood 
-                tells a unique story."
-              </blockquote>
-              
-              <p>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore 
-                eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, 
-                sunt in culpa qui officia deserunt mollit anim id est laborum.
-              </p>
-              
-              <h3>Another Section</h3>
-              
-              <p>
-                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium 
-                doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore 
-                veritatis et quasi architecto beatae vitae dicta sunt explicabo.
-              </p>
-            </div>
+            <StoryBody content={article.content} />
 
             {/* Tags */}
             {article.tags.length > 0 && (
@@ -257,7 +217,7 @@ export default function ArticlePage({ params }: ArticlePageProps) {
             </h2>
             <p className="text-lg mb-8 text-gray-300 max-w-2xl mx-auto">
               Subscribe to Philadelphia RowHome Magazine and get the best local stories 
-              delivered to your inbox every week.
+              delivered to your inbox.
             </p>
             <form className="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
               <input

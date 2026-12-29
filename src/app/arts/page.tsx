@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import ArticleCard from '@/components/ArticleCard'
-import AdPlaceholder from '@/components/AdPlaceholder'
+import AdSlot from '@/components/AdSlot'
 import { categories, getArticlesByCategory } from '@/lib/mockData'
 
 export default function ArtsPage() {
@@ -16,16 +16,18 @@ export default function ArtsPage() {
       {/* Top Banner Ad */}
       <div className="container-magazine py-4">
         <div className="hidden md:block">
-          <AdPlaceholder 
+          <AdSlot 
             position="top-banner" 
             size="728x90" 
+            section="arts"
             style="banner"
           />
         </div>
         <div className="md:hidden">
-          <AdPlaceholder 
+          <AdSlot 
             position="top-banner-mobile" 
             size="320x50" 
+            section="arts"
             style="banner"
           />
         </div>
@@ -75,9 +77,10 @@ export default function ArtsPage() {
                 <div className="lg:col-span-1">
                   <div className="sticky top-4">
                     <div className="hidden lg:block mb-8">
-                      <AdPlaceholder 
+                      <AdSlot 
                         position="sidebar-top" 
                         size="300x250" 
+                        section="arts"
                         style="banner"
                       />
                     </div>
@@ -90,9 +93,10 @@ export default function ArtsPage() {
 
         {/* In-stream Native Ad */}
         <div className="container-magazine py-8">
-          <AdPlaceholder 
+          <AdSlot 
             position="in-stream-1" 
             size="responsive" 
+            section="arts"
             style="native"
             className="w-full"
           />
@@ -127,9 +131,10 @@ export default function ArtsPage() {
                 <div className="lg:col-span-1">
                   <div className="sticky top-4">
                     <div className="hidden lg:block">
-                      <AdPlaceholder 
+                      <AdSlot 
                         position="sidebar-middle" 
                         size="300x600" 
+                        section="arts"
                         style="banner"
                       />
                     </div>
@@ -143,16 +148,18 @@ export default function ArtsPage() {
         {/* Mid-page Banner Ad */}
         <div className="container-magazine py-8">
           <div className="hidden md:block">
-            <AdPlaceholder 
+            <AdSlot 
               position="mid-page-banner" 
               size="728x90" 
+              section="arts"
               style="banner"
             />
           </div>
           <div className="md:hidden">
-            <AdPlaceholder 
+            <AdSlot 
               position="mid-page-banner-mobile" 
               size="320x50" 
+              section="arts"
               style="banner"
             />
           </div>
@@ -187,9 +194,10 @@ export default function ArtsPage() {
                 <div className="lg:col-span-1">
                   <div className="sticky top-4">
                     <div className="hidden lg:block">
-                      <AdPlaceholder 
+                      <AdSlot 
                         position="sidebar-bottom" 
                         size="300x250" 
+                        section="arts"
                         style="banner"
                       />
                     </div>
@@ -202,9 +210,10 @@ export default function ArtsPage() {
 
         {/* Bottom Banner Ad */}
         <div className="container-magazine py-8">
-          <AdPlaceholder 
+          <AdSlot 
             position="bottom-banner" 
             size="responsive" 
+            section="arts"
             style="native"
             className="w-full"
           />

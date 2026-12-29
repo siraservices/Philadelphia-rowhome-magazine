@@ -28,6 +28,7 @@ export interface Article {
   featuredImage: string;
   imageAlt: string;
   imageCredit?: string;
+  imagePosition?: string; // CSS object-position, keeps faces in wide crops
   author: Author;
   category: Category;
   tags: string[];
@@ -45,11 +46,14 @@ export interface Event {
   id: string;
   title: string;
   description: string;
-  date: string;
+  details: string[];
+  date: string; // YYYY-MM-DD
+  endDate?: string; // YYYY-MM-DD, last day of a multi-day event
   time: string;
   location: string;
   image?: string;
-  ticketUrl?: string;
+  imageAlt?: string;
+  url: string; // official event page
   category: string;
 }
 

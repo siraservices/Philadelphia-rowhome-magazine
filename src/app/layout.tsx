@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     title: 'Philadelphia RowHome Magazine | Local Stories, Culture & Community',
     description: 'Philadelphia RowHome Magazine features local stories, culture, food, real estate, and community events in Philadelphia neighborhoods.',
     images: ['/og-image.jpg'],
-    creator: '@phillyrowhome',
+    creator: '@RowHomeMag',
   },
   robots: {
     index: true,

@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { format } from 'date-fns'
-import { ClockIcon, UserIcon } from '@heroicons/react/24/outline'
+import { ClockIcon } from '@heroicons/react/24/outline'
 import { ArticleCardProps } from '@/types'
 import { cn } from '@/lib/utils'
+import Avatar from '@/components/Avatar'
 
 export default function ArticleCard({
   article,
@@ -20,6 +21,7 @@ export default function ArticleCard({
     excerpt,
     featuredImage,
     imageAlt,
+    imagePosition,
     author,
     category,
     publishedAt,
@@ -61,6 +63,7 @@ export default function ArticleCard({
             alt={imageAlt}
             width={layout === 'list' ? 128 : 800}
             height={layout === 'list' ? 128 : 600}
+            style={{ objectPosition: imagePosition }}
             className={cn(imageClasses, 'object-cover transition-transform duration-300 group-hover:scale-105')}
           />
         </Link>
@@ -113,7 +116,7 @@ export default function ArticleCard({
         )}
 
         {/* Meta Information */}
-        <div className="flex items-center justify-between text-sm text-text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-text-muted">
           <div className="flex items-center space-x-4">
             {/* Author */}
             {showAuthor && (
@@ -121,17 +124,7 @@ export default function ArticleCard({
                 href={`/authors/${author.id}`}
                 className="flex items-center space-x-2 hover:text-text-dark transition-colors"
               >
-                {author.avatar ? (
-                  <Image
-                    src={author.avatar}
-                    alt={author.name}
-                    width={24}
-                    height={24}
-                    className="rounded-full"
-                  />
-                ) : (
-                  <UserIcon className="h-4 w-4" />
-                )}
+                <Avatar name={author.name} src={author.avatar} size={24} />
                 <span>{author.name}</span>
               </Link>
             )}
