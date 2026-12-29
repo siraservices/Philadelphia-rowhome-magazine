@@ -8,6 +8,7 @@
  * - The lists are in inc/content/items.php, the text in inc/content/stories and inc/content/pages.
  * - Photos live in assets/images/library/ and are copied into the media library.
  * - Nothing that already exists is changed. If a slug is taken, that item is skipped.
+ *   The one exception: posts that still hold the demo text are hidden, then replaced by real articles.
  * - Everything created here carries the post meta `_rowhome_content_key`.
  *
  * @package RowHome_Magazine
@@ -18,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ROWHOME_CONTENT_VERSION', 3 ); // 2: photos for the older posts. 3: demo posts hidden.
+define( 'ROWHOME_CONTENT_VERSION', 4 ); // 2: photos for the older posts. 3: demo posts hidden. 4: demo posts rewritten.
 
 require_once get_template_directory() . '/inc/content/items.php';
 
@@ -197,6 +198,56 @@ function rowhome_content_hide_demo( $slug ) {
     return wp_update_post( array( 'ID' => $post->ID, 'post_status' => 'draft' ), true );
 }
 
+/**
+ * Replace a demo post with a real article and publish it. Keeps the post's ID, section and photo.
+ * When the address changes, WordPress redirects the old one.
+ *
+ * @return int|WP_Error Post ID, or 0 when the demo text is gone because someone edited the post.
+ */
+function rowhome_content_rewrite_demo( $old_slug, $item ) {
+    $slug = $item['slug'] ?? $old_slug;
+    $post = rowhome_content_find( 'post', $old_slug );
+    if ( ! $post || false === strpos( $post->post_content, 'This is placeholder content for the demo.' ) ) {
+        return 0;
+    }
+    if ( $slug !== $old_slug && rowhome_content_find( 'post', $slug ) ) {
+        return new WP_Error( 'rowhome_content', "The address $slug is already in use." );
+    }
+    $file    = get_template_directory() . '/inc/content/stories/' . $slug . '.html';
+    $content = is_readable( $file ) ? file_get_contents( $file ) : '';
+    if ( ! $content ) {
+        return new WP_Error( 'rowhome_content', "Text for $slug is missing from the theme." );
+    }
+
+    wp_set_post_tags( $post->ID, $item['tags'] );
+    $photo_id = get_post_thumbnail_id( $post->ID );
+    if ( $photo_id && isset( $item['caption'] ) ) {
+        wp_update_post( wp_slash( array( 'ID' => $photo_id, 'post_excerpt' => $item['caption'] ) ) );
+    }
+
+    $meta = array( '_rowhome_byline' => 'RowHome Staff' );
+    foreach ( array( 'subtitle' => '_rowhome_subtitle', 'short' => '_rowhome_short_title' ) as $field => $meta_key ) {
+        if ( ! empty( $item[ $field ] ) ) {
+            $meta[ $meta_key ] = $item[ $field ];
+        }
+    }
+
+    // Last, because replacing the text is what marks this post as finished.
+    $date = min( $item['date'], gmdate( 'Y-m-d H:i:s' ) ); // Never in the future.
+    return wp_update_post( wp_slash( array(
+        'ID'            => $post->ID,
+        'post_status'   => 'publish',
+        'post_title'    => $item['title'],
+        'post_name'     => $slug,
+        'post_excerpt'  => $item['excerpt'],
+        'post_content'  => $content,
+        'post_date_gmt' => $date,
+        'post_date'     => get_date_from_gmt( $date ),
+        'edit_date'     => true,
+        'meta_input'    => $meta,
+    ) ), true );
+}
+
 /** Every item to import: key => function that adds it. */
 function rowhome_content_steps() {
     $steps = array();
@@ -229,6 +280,11 @@ function rowhome_content_steps() {
     foreach ( rowhome_content_demo_posts() as $slug ) {
         $steps[ 'hide:' . $slug ] = function () use ( $slug ) {
             return rowhome_content_hide_demo( $slug );
+        };
+    }
+    foreach ( rowhome_content_rewrites() as $slug => $item ) {
+        $steps[ 'rewrite:' . $slug ] = function () use ( $slug, $item ) {
+            return rowhome_content_rewrite_demo( $slug, $item );
         };
     }
     return $steps;

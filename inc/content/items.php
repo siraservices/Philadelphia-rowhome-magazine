@@ -145,6 +145,93 @@ function rowhome_content_demo_posts() {
 }
 
 /**
+ * Real articles that replace the demo posts: old address => article. The text is in
+ * inc/content/stories. 'slug' is the new address, when it changes. 'date' is GMT.
+ */
+function rowhome_content_rewrites() {
+    return array(
+        'flashback-philadelphia-in-the-1970s' => array(
+            'title'   => 'Flashback: Philadelphia in the 1970s',
+            'excerpt' => 'The Bullies, the Bicentennial, the sound of Broad Street and a boxer from South Philly. A look back at ten loud, proud and difficult years.',
+            'tags'    => array( 'History', '1970s', 'South Philadelphia', 'Music' ),
+            'date'    => '2026-12-29 09:00:00',
+        ),
+        'the-lost-novels-of-philadelphia-a-writers-block-special' => array(
+            'title'   => 'The Lost Novels of Philadelphia: A Writer’s Block Special',
+            'excerpt' => 'Seven books set in this city that deserve another look, from a yellow fever story of 1799 to a piano player hiding out in Port Richmond.',
+            'tags'    => array( 'Books', 'History', 'Writers', 'Reading' ),
+            'date'    => '2026-12-29 09:30:00',
+        ),
+        'community-spotlight-the-volunteers-of-germantown' => array(
+            'title'   => 'Community Spotlight: The Volunteers of Germantown',
+            'excerpt' => 'Sidewalk fridges, old gardens, a park and a stop on the Underground Railroad. Meet the volunteer groups that look after them, and find out how to help.',
+            'tags'    => array( 'Community', 'Germantown', 'Volunteering', 'History' ),
+            'date'    => '2026-12-29 10:00:00',
+        ),
+        'fashion-forward-philadelphia-designers-making-national-waves' => array(
+            'title'   => 'Fashion Forward: Philadelphia Designers to Know',
+            'excerpt' => 'The city that once dressed the country still has people cutting and sewing in small studios. Here are some of the names to look for.',
+            'tags'    => array( 'Fashion', 'Designers', 'Shopping', 'Local' ),
+            'date'    => '2026-12-29 10:30:00',
+        ),
+        'street-art-walking-tour-fishtown-to-kensington' => array(
+            'title'   => 'Street Art Walking Tour: Fishtown to Kensington',
+            'excerpt' => 'A self-guided walk past the painted walls between Girard Avenue and South Kensington, with a few places to stop along the way.',
+            'tags'    => array( 'Art', 'Murals', 'Walking Tour', 'Fishtown' ),
+            'date'    => '2026-12-29 11:00:00',
+        ),
+        'yoga-on-the-schuylkill-free-classes-return-for-summer' => array(
+            'slug'    => 'outdoor-yoga-along-philadelphias-rivers',
+            'title'   => 'Outdoor Yoga Along Philadelphia’s Rivers',
+            'excerpt' => 'Grass, water and a mat you don’t mind getting dirty. Where people practice outside in Philadelphia, and how to make your first class a good one.',
+            'tags'    => array( 'Health', 'Yoga', 'Outdoors', 'Parks' ),
+            'date'    => '2026-12-29 11:30:00',
+        ),
+        'inside-the-renovation-of-a-1920s-brewerytown-row-home' => array(
+            'slug'    => 'renovating-a-brewerytown-row-home',
+            'title'   => 'Renovating a Century-Old Brewerytown Row Home',
+            'excerpt' => 'What to check, what to save and what order to do it in when you take on an old house in Brewerytown.',
+            'tags'    => array( 'Real Estate', 'Renovation', 'Brewerytown', 'Rowhomes' ),
+            'date'    => '2026-12-29 12:00:00',
+            'caption' => 'AI-generated image',
+        ),
+        'philadelphias-underground-supper-club-scene' => array(
+            'title'   => 'Philadelphia’s Underground Supper Club Scene',
+            'excerpt' => 'One long table, a set menu and a room full of strangers. How supper clubs work here, how to find one, and how to be a good guest.',
+            'tags'    => array( 'Food', 'Dining', 'Supper Clubs', 'Community' ),
+            'date'    => '2026-12-29 12:30:00',
+        ),
+        'weekend-getaway-cape-may-from-a-philadelphians-perspective' => array(
+            'title'   => 'Weekend Getaway: Cape May from a Philadelphian’s Perspective',
+            'excerpt' => 'Philadelphians have been going to Cape May for two hundred years. How to get there, what to do with two days, and which season to pick.',
+            'tags'    => array( 'Travel', 'Cape May', 'Jersey Shore', 'Weekend Trips' ),
+            'date'    => '2026-12-29 13:00:00',
+        ),
+        'brides-guide-top-10-wedding-venues-in-philadelphia' => array(
+            'title'   => 'Bride’s Guide: 10 Philadelphia Wedding Venues to Tour',
+            'excerpt' => 'A former school, a tall ship, a garden and a few grand old rooms. Ten places to see, and the questions to ask at every one.',
+            'tags'    => array( 'Weddings', 'Venues', 'Planning', 'Philadelphia' ),
+            'date'    => '2026-12-29 13:30:00',
+        ),
+        'how-fishtown-became-philadelphias-coolest-neighborhood' => array(
+            'title'   => 'How Fishtown Became Philadelphia’s Coolest Neighborhood',
+            'excerpt' => 'Mills, music, beer gardens and a lot of stubborn neighbors. The long story behind a very fast change.',
+            'tags'    => array( 'Fishtown', 'Neighborhoods', 'History', 'Community' ),
+            'date'    => '2026-12-29 14:00:00',
+        ),
+        'meet-the-woman-behind-philadelphias-biggest-real-estate-deal' => array(
+            'slug'    => 'leslie-smallwood-lewis-navy-yard-homes',
+            'title'   => 'Meet Leslie Smallwood-Lewis, a Developer Behind the Navy Yard’s New Homes',
+            'short'   => 'The New Navy Yard',
+            'subtitle' => 'Leslie Smallwood-Lewis is helping people move in',
+            'excerpt' => 'She left a law career, put her retirement savings into a company of her own, and is now helping to bring the first residents to the Navy Yard.',
+            'tags'    => array( 'Business', 'Navy Yard', 'South Philadelphia', 'Development' ),
+            'date'    => '2026-12-29 14:30:00',
+        ),
+    );
+}
+
+/**
  * Stories, oldest first. 'date' is GMT. Optional homepage text: 'ribbon' (label), 'subtitle'
  * (line under the headline) and 'short' (stacked headline in the Business section).
  */

@@ -546,6 +546,9 @@ body.rh-discover-open { overflow: hidden; }
 .rh-article-hero--below .rh-article-hero__caption { position: static; padding: 36px 0 40px; }
 .rh-article-hero--below .rh-article-hero__overlay { display: none; }
 .rh-prose ul + p { margin-top: 1.2em; }
+.rh-prose .wp-block-list { padding-left: 1.3em; }
+.rh-prose p a, .rh-prose li a { color: var(--rh-accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.rh-prose p a:hover, .rh-prose li a:hover { color: var(--rh-ink); }
 @media (max-width: 900px) {
     /* Long headlines don't fit on a phone-size photo. */
     .rh-article-hero .rh-article-hero__caption { position: static; padding: 24px 0 28px; }

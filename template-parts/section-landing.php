@@ -189,7 +189,7 @@ wp_reset_postdata();
                             ));
                         endwhile;
                         wp_reset_postdata();
-                    else :
+                    elseif ( ! $exclude_ids ) : // Not when the only article is the one featured above.
                     ?>
                         <p style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #666;">
                             <?php esc_html_e('No articles found in this section yet.', 'rowhome-magazine'); ?>
