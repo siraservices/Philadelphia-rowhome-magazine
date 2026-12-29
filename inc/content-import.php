@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ROWHOME_CONTENT_VERSION', 1 );
+define( 'ROWHOME_CONTENT_VERSION', 2 ); // 2: photos for the older posts.
 
 require_once get_template_directory() . '/inc/content/items.php';
 
@@ -63,7 +63,7 @@ function rowhome_content_add_photo( $name ) {
         'post_mime_type' => 'image/jpeg',
         'post_title'     => $photos[ $name ]['alt'],
         'post_name'      => $slug,
-        'post_excerpt'   => 'AI-generated image', // Caption; shown as the photo credit.
+        'post_excerpt'   => $photos[ $name ]['caption'] ?? 'AI-generated image', // Shown as the photo credit.
         'post_status'    => 'inherit',
         'meta_input'     => array(
             '_wp_attachment_image_alt' => $photos[ $name ]['alt'],
@@ -175,9 +175,9 @@ function rowhome_content_add_post( $type, $slug, $item ) {
     return $id;
 }
 
-/** Give a section page a header photo, unless it already has one that works. */
-function rowhome_content_add_section_photo( $page_slug, $photo ) {
-    $page = rowhome_content_find( 'page', $page_slug );
+/** Give an existing page or post a photo, unless it already has one that works. */
+function rowhome_content_set_photo( $type, $slug, $photo ) {
+    $page = rowhome_content_find( $type, $slug );
     if ( ! $page || get_the_post_thumbnail_url( $page->ID, 'full' ) ) {
         return 0;
     }
@@ -209,7 +209,12 @@ function rowhome_content_steps() {
     }
     foreach ( rowhome_content_section_photos() as $slug => $photo ) {
         $steps[ 'section:' . $slug ] = function () use ( $slug, $photo ) {
-            return rowhome_content_add_section_photo( $slug, $photo );
+            return rowhome_content_set_photo( 'page', $slug, $photo );
+        };
+    }
+    foreach ( rowhome_content_post_photos() as $slug => $photo ) {
+        $steps[ 'postphoto:' . $slug ] = function () use ( $slug, $photo ) {
+            return rowhome_content_set_photo( 'post', $slug, $photo );
         };
     }
     return $steps;
@@ -262,6 +267,7 @@ function rowhome_magazine_import_content() {
         delete_option( 'rowhome_content_error' );
         if ( ! array_diff_key( $steps, $done ) ) {
             update_option( 'rowhome_content_version', ROWHOME_CONTENT_VERSION );
+            do_action( 'litespeed_purge_all' ); // Show the new content to visitors right away.
         }
     }
     delete_option( 'rowhome_content_lock' );

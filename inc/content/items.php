@@ -10,7 +10,10 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-/** Photos. 'top' keeps the upper part when WordPress crops the picture, so heads stay in frame. */
+/**
+ * Photos. 'top' keeps the upper part when WordPress crops the picture, so heads stay in frame.
+ * 'caption' is the photo credit; without it the credit is "AI-generated image".
+ */
 function rowhome_content_photos() {
     return array(
         'cheesesteak'      => array( 'alt' => 'Cheesesteak with peppers, onions and arugula on a seeded roll' ),
@@ -27,6 +30,99 @@ function rowhome_content_photos() {
         'rowhomes-morning' => array( 'alt' => 'Brick rowhomes with painted doors and marble steps' ),
         'restaurant'       => array( 'alt' => 'Diners at candlelit tables beside a brick wall' ),
         'gallery-night'    => array( 'alt' => 'Visitors looking at paintings in a gallery' ),
+
+        // For the older posts, since 2.3.0.
+        'warehouse-office'     => array( 'alt' => 'Long wooden desks in an office inside a brick warehouse with timber columns' ),
+        'river-runners'        => array( 'alt' => 'Four runners seen from behind on a riverside path', 'top' => true ),
+        'staircase'            => array( 'alt' => 'Worn wooden staircase rising to a skylight in an old rowhome' ),
+        'pasta-pass'           => array( 'alt' => 'A cook scattering herbs over a bowl of fresh pasta' ),
+        'mural-painter'        => array( 'alt' => 'An artist on low scaffolding painting leaves and flowers on the side of a rowhome', 'caption' => 'AI-generated image. It isn’t an actual Philadelphia mural' ),
+        'football'             => array( 'alt' => 'A leather football on the white yard line of a grass field' ),
+        'pour-over'            => array( 'alt' => 'Hot water poured from a kettle over a ceramic coffee dripper' ),
+        'rowhomes-dusk'        => array( 'alt' => 'A narrow street of brick rowhomes at dusk with lights on in the windows' ),
+        'waterfront-cranes'    => array( 'alt' => 'Two cranes above an unfinished building on a riverfront at dusk', 'caption' => 'AI-generated image. It doesn’t show the actual project' ),
+        'river-yoga'           => array( 'alt' => 'An outdoor yoga class seated on mats beside a river' ),
+        'parlor-restoration'   => array( 'alt' => 'Front parlor under restoration with a stepladder, a marble mantel and a half-sanded oak floor', 'caption' => 'AI-generated image. It doesn’t show the actual house' ),
+        'supper-club'          => array( 'alt' => 'Long candlelit dinner table under string lights in a brick warehouse' ),
+        'mural-walk'           => array( 'alt' => 'Two people looking up at a mural of birds and geometric shapes on a rowhome wall', 'caption' => 'AI-generated image. It isn’t an actual Philadelphia mural' ),
+        'ballroom'             => array( 'alt' => 'Historic ballroom with arched windows set for a wedding reception', 'caption' => 'AI-generated image. It doesn’t show any of these venues' ),
+        'old-novels'           => array( 'alt' => 'A stack of worn cloth-bound books and reading glasses on a wooden desk' ),
+        'dress-form'           => array( 'alt' => 'Half-finished wool coat on a dress form in a sewing studio' ),
+        'victorian-porch'      => array( 'alt' => 'White porch with rocking chairs and hydrangeas on a Victorian house near the beach', 'caption' => 'AI-generated image. It isn’t an actual Cape May house' ),
+        'garden-volunteers'    => array( 'alt' => 'Four people planting vegetables in raised garden beds', 'caption' => 'AI-generated image. It doesn’t show the actual volunteers', 'top' => true ),
+        'slide-projector'      => array( 'alt' => 'A slide projector switched on beside a small pile of slides', 'caption' => 'AI-generated image. It is not a historical photo' ),
+        'rowhome-block'        => array( 'alt' => 'A long block of two-story rowhomes, some brick and some painted in pale colors' ),
+        'repointing'           => array( 'alt' => 'Gloved hands pressing fresh mortar between old red bricks', 'caption' => 'AI-generated image. It doesn’t show the actual house' ),
+        'gutted-room'          => array( 'alt' => 'Rowhome interior stripped to brick, studs and joists during renovation' ),
+        'mason-tools'          => array( 'alt' => 'Trowels, a brick hammer, a level, bricks and a bucket of mortar on a plank' ),
+        'brick-sunlight'       => array( 'alt' => 'Late-afternoon sun and tree shadows on a brick wall with a flower box', 'caption' => 'AI-generated image. It doesn’t show the actual block' ),
+        'marble-steps'         => array( 'alt' => 'A straw broom and a bucket beside freshly scrubbed marble steps', 'caption' => 'AI-generated image. It is not a historical photo' ),
+        'rowhouse-grid'        => array( 'alt' => 'Straight rows of attached brick rowhomes seen from above' ),
+        'cast-iron'            => array( 'alt' => 'Green cast-iron facade with fluted columns and arched windows', 'caption' => 'AI-generated image. It doesn’t show the actual building' ),
+        'narrow-living-room'   => array( 'alt' => 'Narrow living room with a slim sofa, a large mirror and a view through to the kitchen' ),
+        'roof-deck'            => array( 'alt' => 'Wooden roof deck with chairs and planters among rowhome rooftops' ),
+        'moving-day'           => array( 'alt' => 'Moving boxes, a plant and a lamp on the steps of a brick rowhome', 'caption' => 'AI-generated image. It doesn’t show the actual house' ),
+        'stoop-reader'         => array( 'alt' => 'A person reading a magazine on the marble steps of a rowhome', 'top' => true ),
+        'for-sale'             => array( 'alt' => 'Blank real estate sign beside the blue front door of a brick rowhome' ),
+        'vacant-rowhome'       => array( 'alt' => 'Boarded-up brick rowhome standing alone beside an empty lot', 'caption' => 'AI-generated image. It doesn’t show any of these blocks' ),
+        'party-wall'           => array( 'alt' => 'Outline of a removed staircase and rooms on the exposed side wall of a rowhome' ),
+        'worktable'            => array( 'alt' => 'Hard hat, gloves, a tape measure and rolled plans on a contractor’s worktable' ),
+        'fountain'             => array( 'alt' => 'Water splashing in a round stone fountain at dusk', 'caption' => 'AI-generated image. It doesn’t show the actual fountain' ),
+        'old-bricks'           => array( 'alt' => 'A stack of old red bricks beside a bucket of mortar' ),
+        'parlor-mantel'        => array( 'alt' => 'Marble mantel and plaster crown molding in an old rowhome parlor', 'caption' => 'AI-generated image. It doesn’t show the actual house' ),
+        'brownstone-steps'     => array( 'alt' => 'Brownstone steps lined with flower pots at a brick rowhome', 'caption' => 'AI-generated image. It doesn’t show the actual block' ),
+        'bare-brick-room'      => array( 'alt' => 'Lumber and a work light beside a bare brick wall in an empty rowhome', 'caption' => 'AI-generated image. It doesn’t show the actual house' ),
+        'wall-traces'          => array( 'alt' => 'Traces of a staircase and plastered rooms on an exposed brick wall', 'caption' => 'AI-generated image. It is not a historical photo' ),
+    );
+}
+
+/** Photos for posts that were on the site before the import: post slug => photo. */
+function rowhome_content_post_photos() {
+    return array(
+        'the-hidden-soul-of-south-philadelphia-how-one-block-tells-the-story-of-a-city' => 'market',
+        'philadelphias-tech-renaissance-why-startups-are-choosing-philly-over-silicon-valley' => 'warehouse-office',
+        'the-running-revolution-how-philadelphia-became-americas-most-walkable-wellness-city' => 'river-runners',
+        'row-home-renaissance-the-neighborhoods-where-history-meets-modern-living' => 'staircase',
+        'beyond-the-cheesesteak-12-restaurants-redefining-philadelphia-dining-in-2026' => 'pasta-pass',
+        'the-mural-capital-how-philadelphias-street-art-scene-conquered-the-art-world' => 'mural-painter',
+        '5-things-to-do-in-philadelphia-this-weekend' => 'gallery-night',
+        'eagles-preview-what-to-watch-in-the-upcoming-season' => 'football',
+        'the-best-new-coffee-shops-in-philadelphia-ranked' => 'pour-over',
+        'how-fishtown-became-philadelphias-coolest-neighborhood' => 'rowhomes-dusk',
+        'meet-the-woman-behind-philadelphias-biggest-real-estate-deal' => 'waterfront-cranes',
+        'yoga-on-the-schuylkill-free-classes-return-for-summer' => 'river-yoga',
+        'inside-the-renovation-of-a-1920s-brewerytown-row-home' => 'parlor-restoration',
+        'philadelphias-underground-supper-club-scene' => 'supper-club',
+        'street-art-walking-tour-fishtown-to-kensington' => 'mural-walk',
+        'brides-guide-top-10-wedding-venues-in-philadelphia' => 'ballroom',
+        'the-lost-novels-of-philadelphia-a-writers-block-special' => 'old-novels',
+        'fashion-forward-philadelphia-designers-making-national-waves' => 'dress-form',
+        'weekend-getaway-cape-may-from-a-philadelphians-perspective' => 'victorian-porch',
+        'community-spotlight-the-volunteers-of-germantown' => 'garden-volunteers',
+        'flashback-philadelphia-in-the-1970s' => 'slide-projector',
+        'why-philadelphia-row-homes-deserve-their-own-magazine' => 'rowhomes-morning',
+        'the-10-row-home-neighborhoods-you-need-to-know' => 'rowhome-block',
+        'facade-of-the-week-1-a-spring-garden-gem' => 'repointing',
+        'your-first-row-home-renovation-what-nobody-tells-you' => 'gutted-room',
+        'ask-a-contractor-1-a-south-philly-masonry-pro-on-what-makes-row-homes-different' => 'mason-tools',
+        'block-portrait-the-2200-block-of-meredith-street' => 'brick-sunlight',
+        'row-home-archive-1-passyunk-square-1910-vs-today' => 'marble-steps',
+        'who-built-that-the-gridded-row-home-plan' => 'rowhouse-grid',
+        'facade-of-the-week-2-a-fishtown-ironfront' => 'cast-iron',
+        'interior-design-for-14-foot-wide-homes-7-rules-that-work' => 'narrow-living-room',
+        'the-rooftop-deck-guide-permits-drainage-design' => 'roof-deck',
+        'new-neighbor-spotlight-1-a-kensington-first-timer' => 'moving-day',
+        'stoop-season-guide-2026' => 'stoop-reader',
+        'neighborhood-market-snapshot-may-2026' => 'for-sale',
+        'preservation-watch-threatened-row-home-blocks-in-2026' => 'vacant-rowhome',
+        'the-party-wall-problem-a-row-home-owners-legal-guide' => 'party-wall',
+        'ask-a-contractor-2-53-row-homes-what-i-learned' => 'worktable',
+        'block-portrait-the-east-passyunk-singing-fountain-block' => 'fountain',
+        'material-of-the-month-philadelphia-red-brick' => 'old-bricks',
+        'floor-plan-friday-1-a-west-philly-victorian-makeover' => 'parlor-mantel',
+        'facade-of-the-week-3-the-brownstones-of-strawberry-mansion' => 'brownstone-steps',
+        'renovation-diary-1-a-fishtown-shell-gets-new-life' => 'bare-brick-room',
+        'row-home-archive-2-northern-liberties-before-the-boom' => 'wall-traces',
     );
 }
 
