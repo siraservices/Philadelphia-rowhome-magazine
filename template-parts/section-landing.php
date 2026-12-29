@@ -15,6 +15,7 @@ if ( $section_term === null ) {
     $qo = get_queried_object();
     $section_term = ( $qo instanceof WP_Term && $qo->taxonomy === 'department_category' ) ? $qo : false;
 }
+$section_slug        = $section_term ? $section_term->slug : ''; // Load More needs it.
 $section_name        = $section_term ? $section_term->name : ( is_page() ? get_the_title() : get_the_archive_title() );
 // Prefer the canonical section name (Omar's list) over a legacy term name such as "2025 Hotspots".
 if ( $section_term && function_exists( 'rowhome_sections' ) ) {
@@ -95,6 +96,10 @@ wp_reset_postdata();
             <?php endif; ?>
             <?php if ($total_posts > 0) : ?>
                 <p class="section-hero__count"><?php echo $total_posts; ?> article<?php echo $total_posts !== 1 ? 's' : ''; ?></p>
+            <?php endif; ?>
+            <?php $section_credit = $section_page_id ? rowhome_photo_credit( $section_page_id ) : ''; ?>
+            <?php if ($section_credit) : ?>
+                <p class="rh-photo-credit rh-photo-credit--on-dark"><?php echo esc_html($section_credit); ?></p>
             <?php endif; ?>
         </div>
     </div>
@@ -214,52 +219,36 @@ wp_reset_postdata();
             </div>
 
             <!-- Popular in Section -->
+            <?php
+            $popular_args = array(
+                'post_type'      => array('post', 'department'),
+                'posts_per_page' => 5,
+                'orderby'        => 'comment_count',
+                'order'          => 'DESC',
+            );
+
+            if (!empty($section_tax_query)) {
+                $popular_args['tax_query'] = $section_tax_query;
+            }
+
+            $popular_query = new WP_Query($popular_args);
+
+            if ($popular_query->have_posts()) :
+            ?>
             <div class="sidebar-widget">
                 <h3 class="sidebar-widget__title"><?php printf(esc_html__('Popular in %s', 'rowhome-magazine'), esc_html($section_name)); ?></h3>
                 <ol class="popular-articles__list">
-                    <?php
-                    $popular_args = array(
-                        'post_type'      => array('post', 'department'),
-                        'posts_per_page' => 5,
-                        'orderby'        => 'comment_count',
-                        'order'          => 'DESC',
-                    );
-
-                    if (!empty($section_tax_query)) {
-                        $popular_args['tax_query'] = $section_tax_query;
-                    }
-
-                    $popular_query = new WP_Query($popular_args);
-
-                    if ($popular_query->have_posts()) :
-                        while ($popular_query->have_posts()) : $popular_query->the_post();
-                    ?>
+                    <?php while ($popular_query->have_posts()) : $popular_query->the_post(); ?>
                         <li class="popular-articles__item">
                             <a href="<?php the_permalink(); ?>" class="popular-articles__link"><?php the_title(); ?></a>
                         </li>
                     <?php
-                        endwhile;
-                        wp_reset_postdata();
-                    else :
-                        // Placeholder popular articles
-                        $placeholders = array(
-                            'The Best of Philadelphia ' . date('Y'),
-                            'Hidden Gems You Need to Visit',
-                            'Our Editor\'s Top Picks This Month',
-                            'What\'s New in the Neighborhood',
-                            'Community Spotlight: Local Heroes',
-                        );
-                        foreach ($placeholders as $title) :
-                    ?>
-                        <li class="popular-articles__item">
-                            <a href="#" class="popular-articles__link"><?php echo esc_html($title); ?></a>
-                        </li>
-                    <?php
-                        endforeach;
-                    endif;
+                    endwhile;
+                    wp_reset_postdata();
                     ?>
                 </ol>
             </div>
+            <?php endif; ?>
 
             <!-- Newsletter Signup -->
             <div class="sidebar-widget">

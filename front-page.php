@@ -37,7 +37,10 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
         $hero_img = $img_dir . 'hero-1.jpg';
     }
     $hero_title = $cover ? get_the_title( $cover ) : 'Skinny Joey&rsquo;s Cheesesteaks';
-    $hero_kick  = $cover ? wp_trim_words( get_the_excerpt( $cover ), 8, '' ) : 'A tribute to family traditions';
+    $hero_kick  = $cover ? get_post_meta( $cover_id, '_rowhome_subtitle', true ) : 'A tribute to family traditions';
+    if ( ! $hero_kick ) {
+        $hero_kick = wp_trim_words( get_the_excerpt( $cover ), 8, '' );
+    }
     $hero_url   = $cover ? get_permalink( $cover ) : home_url( '/subscribe/' );
     $hero_photo = $cover ? get_post_meta( $cover_id, '_rowhome_photographer', true ) : '';
     if ( ! $hero_photo && $cover ) {
@@ -133,7 +136,10 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
             $biz = rowhome_dept_posts( 'dept-business', 1, $exclude );
             $biz = $biz ? $biz[0] : null;
             if ( $biz ) {
-                $biz_name  = get_the_title( $biz );
+                $biz_name  = get_post_meta( $biz->ID, '_rowhome_short_title', true ); // For headlines too long to stack.
+                if ( ! $biz_name ) {
+                    $biz_name = get_the_title( $biz );
+                }
                 $biz_sub   = get_post_meta( $biz->ID, '_rowhome_subtitle', true );
                 if ( ! $biz_sub ) {
                     $biz_sub = wp_trim_words( get_the_excerpt( $biz ), 7, '' );

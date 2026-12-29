@@ -28,6 +28,10 @@ if ($post_layout === 'blog') {
 <?php
 // Shared data used across hero, meta strip, and sidebar
 $hero_image     = get_the_post_thumbnail_url(get_the_ID(), 'rowhome-hero');
+$hero_photo_id  = get_post_thumbnail_id();
+$hero_alt       = $hero_photo_id ? get_post_meta($hero_photo_id, '_wp_attachment_image_alt', true) : '';
+$hero_focus     = $hero_photo_id ? get_post_meta($hero_photo_id, '_rowhome_photo_focus', true) : '';
+$hero_credit    = $hero_image ? rowhome_photo_credit() : '';
 $eyebrow_terms  = get_the_terms(get_the_ID(), 'department_category');
 $eyebrow        = ($eyebrow_terms && !is_wp_error($eyebrow_terms)) ? $eyebrow_terms[0]->name : '';
 $word_count     = str_word_count(wp_strip_all_tags(get_the_content()));
@@ -40,13 +44,13 @@ $share_title    = rawurlencode(get_the_title());
 <!-- =====================================================
      Hero — 21:9 full-bleed, headline overlaid
      ===================================================== -->
-<div class="rh-article-hero<?php echo $hero_image ? '' : ' rh-article-hero--no-image'; ?>">
+<div class="rh-article-hero<?php echo $hero_image ? ($hero_focus === 'top' ? ' rh-article-hero--below' : '') : ' rh-article-hero--no-image'; ?>">
     <?php if ($hero_image) : ?>
         <div class="rh-article-hero__media">
             <img
                 src="<?php echo esc_url($hero_image); ?>"
-                alt="<?php echo esc_attr(get_the_title()); ?>"
-                class="rh-article-hero__img rh-photo"
+                alt="<?php echo esc_attr($hero_alt ? $hero_alt : get_the_title()); ?>"
+                class="rh-article-hero__img rh-photo<?php echo $hero_focus === 'top' ? ' rh-photo--top' : ''; ?>"
                 loading="eager"
                 decoding="async"
             >
@@ -70,6 +74,10 @@ $share_title    = rawurlencode(get_the_title());
     </div>
 </div>
 
+<?php if ($hero_credit) : ?>
+    <div class="rh-container"><p class="rh-photo-credit"><?php echo esc_html($hero_credit); ?></p></div>
+<?php endif; ?>
+
 <!-- =====================================================
      Meta strip — 3-col: byline | date | read time + words
      ===================================================== -->
@@ -79,9 +87,13 @@ $share_title    = rawurlencode(get_the_title());
 
             <div class="rh-article-meta-strip__col">
                 <span class="rh-article-meta-strip__label"><?php esc_html_e('By', 'rowhome-magazine'); ?></span>
+                <?php if ($author_id && !get_post_meta(get_the_ID(), '_rowhome_byline', true)) : ?>
                 <a href="<?php echo esc_url(get_author_posts_url($author_id)); ?>" class="rh-article-meta-strip__author rh-byline">
                     <?php echo rowhome_byline_text(get_the_ID(), ''); ?>
                 </a>
+                <?php else : // No author page to link to. ?>
+                <span class="rh-article-meta-strip__author rh-byline"><?php echo rowhome_byline_text(get_the_ID(), ''); ?></span>
+                <?php endif; ?>
             </div>
 
             <div class="rh-article-meta-strip__col rh-article-meta-strip__col--center">

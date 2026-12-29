@@ -101,6 +101,9 @@ get_header();
                         <p class="team-card__role">Publisher</p>
                     </div>
                 </div>
+                <?php if ( rowhome_page_url( 'team' ) ) : ?>
+                <p><a href="<?php echo esc_url( rowhome_page_url( 'team' ) ); ?>">See the full staff and contributors</a></p>
+                <?php endif; ?>
             </section>
 
             <!-- Get in Touch -->

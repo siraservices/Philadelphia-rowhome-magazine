@@ -56,10 +56,19 @@
             <ul>
                 <li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About Us</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Us</a></li>
+                <?php
+                foreach ( array( 'team' => 'Our Team', 'careers' => 'Careers', 'submit' => 'Submit news', 'directory' => 'Local directory' ) as $rh_slug => $rh_label ) :
+                    if ( rowhome_page_url( $rh_slug ) ) :
+                ?>
+                <li><a href="<?php echo esc_url( rowhome_page_url( $rh_slug ) ); ?>"><?php echo esc_html( $rh_label ); ?></a></li>
+                <?php endif; endforeach; ?>
                 <li><a href="<?php echo esc_url( home_url( '/contact/#submissions' ) ); ?>">Editorial guidelines</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy notice</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/privacy-policy/#cookies' ) ); ?>">Cookie policy</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/terms-of-use/' ) ); ?>">Terms of use</a></li>
+                <?php if ( rowhome_page_url( 'accessibility' ) ) : ?>
+                <li><a href="<?php echo esc_url( rowhome_page_url( 'accessibility' ) ); ?>">Accessibility</a></li>
+                <?php endif; ?>
                 <li><a href="<?php echo esc_url( home_url( '/advertise/' ) ); ?>">Advertising</a></li>
             </ul>
         </div>

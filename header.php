@@ -78,9 +78,9 @@ $rh_login_url = wp_login_url( is_singular() ? get_permalink() : home_url( '/' ) 
 
         <nav class="rh-secnav" aria-label="Site sections">
             <ul class="rh-secnav__list">
-                <li><a href="<?php echo esc_url( rowhome_dept_url( 'dept-events' ) ); ?>">Events</a></li>
+                <li><a href="<?php echo esc_url( rowhome_page_url( 'events', rowhome_dept_url( 'dept-events' ) ) ); ?>">Events</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/issues/' ) ); ?>">In the Magazine</a></li>
-                <li><a href="<?php echo esc_url( rowhome_dept_url( 'dept-community' ) ); ?>">Neighborhood</a></li>
+                <li><a href="<?php echo esc_url( rowhome_page_url( 'neighborhood', rowhome_dept_url( 'dept-community' ) ) ); ?>">Neighborhood</a></li>
             </ul>
         </nav>
     </div>

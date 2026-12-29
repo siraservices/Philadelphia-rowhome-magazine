@@ -506,3 +506,48 @@ body.rh-discover-open { overflow: hidden; }
 .section-sidebar .rh-ad--rect { height: auto; min-height: 320px; margin-bottom: 36px; }
 .subscribe-plan { display: flex; flex-direction: column; }
 .subscribe-plan__benefits { flex: 1; }
+
+/* ---------- Photo credits ---------------------------------------------- */
+.rh-photo-credit { font-family: var(--rh-ui); font-size: 13px; line-height: 1.4; color: #666; margin: 8px 0 0; }
+.rh-photo-credit--on-dark { color: rgba(255,255,255,.8); margin-top: 15px; }
+.rh-photo--top { object-position: center top; }
+
+/* ---------- Simple pages: events, team, careers, submit, directory ------ */
+.rh-page-intro { font-size: 24px; line-height: 1.4; max-width: 720px; }
+.rh-events { margin: 32px 0 56px; }
+.rh-event { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: 32px 0; border-top: 1px solid var(--rh-rule); }
+.rh-event__photo { margin: 0; }
+.rh-event__photo img { display: block; width: 100%; height: auto; }
+.rh-event .rh-event__title { margin: 0 0 8px; }
+.rh-event__when { color: #444; }
+.rh-event__when time { font-weight: 700; color: var(--rh-ink); }
+.page .entry-content ul.rh-link-list, .page .entry-content ul.rh-staff-list, .page .entry-content ul.rh-name-list, .page .entry-content ul.rh-listing { list-style: none; margin: 24px 0 40px; padding: 0; }
+.rh-link-list li { padding: 10px 0; }
+.page .entry-content ul.rh-staff-list, .page .entry-content ul.rh-listing { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px 32px; }
+.rh-staff-list li, .rh-listing li { border-top: 2px solid var(--rh-rule); padding-top: 12px; }
+.rh-staff-list strong, .rh-listing strong { font-size: 21px; line-height: 1.3; }
+.rh-name-list { columns: 220px; column-gap: 32px; }
+.rh-name-list li { break-inside: avoid; padding: 4px 0; }
+@media (max-width: 720px) {
+    .rh-event { grid-template-columns: 1fr; gap: 16px; }
+    .rh-page-intro { font-size: 21px; }
+}
+
+/* Plain pages (page.php): room under the header, visible links */
+.page-template-default:not(.home) .site-main { padding: 48px 0 72px; }
+.page-template-default .entry-title { font-size: clamp(38px, 5vw, 60px); line-height: 1.05; margin-bottom: 14px; }
+.page-template-default .entry-content h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.15; margin: 40px 0 12px; }
+.page-template-default .entry-content p { margin-bottom: 14px; }
+.page-template-default .entry-content a { color: var(--rh-accent-2); text-decoration: underline; text-underline-offset: 3px; }
+.page-template-default .entry-content a:hover { color: var(--rh-ink); }
+
+/* ---------- Article hero: headline under the photo ---------------------- */
+/* Photos of people, so text never covers a face. */
+.rh-article-hero--below .rh-article-hero__caption { position: static; padding: 36px 0 40px; }
+.rh-article-hero--below .rh-article-hero__overlay { display: none; }
+.rh-prose ul + p { margin-top: 1.2em; }
+@media (max-width: 900px) {
+    /* Long headlines don't fit on a phone-size photo. */
+    .rh-article-hero .rh-article-hero__caption { position: static; padding: 24px 0 28px; }
+    .rh-article-hero .rh-article-hero__overlay { display: none; }
+}

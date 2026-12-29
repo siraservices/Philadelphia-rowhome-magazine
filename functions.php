@@ -13,12 +13,13 @@ if (!defined('ABSPATH')) {
 
 // Theme version — bump to bust caches on deploy.
 if (!defined('ROWHOME_THEME_VERSION')) {
-    define('ROWHOME_THEME_VERSION', '2.1.1');
+    define('ROWHOME_THEME_VERSION', '2.2.0');
 }
 
 // Homepage + shared helpers (cards, ribbons, departments, ads).
 require_once get_template_directory() . '/inc/homepage-helpers.php';
 require_once get_template_directory() . '/inc/sections.php';
+require_once get_template_directory() . '/inc/content-import.php';
 
 /**
  * Theme Setup

@@ -139,6 +139,12 @@ function rowhome_ribbon_for_post( $post, $default = '', $prefer = array() ) {
         $label = rowhome_dept_label_from_slug( $slug );
     }
 
+    // A story can carry its own label, e.g. ART in the Music & Art section.
+    $custom = $post_id ? get_post_meta( $post_id, '_rowhome_ribbon', true ) : '';
+    if ( $custom ) {
+        $label = $custom;
+    }
+
     return array( 'label' => $label, 'slug' => $slug );
 }
 
