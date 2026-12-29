@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ROWHOME_CONTENT_VERSION', 2 ); // 2: photos for the older posts.
+define( 'ROWHOME_CONTENT_VERSION', 3 ); // 2: photos for the older posts. 3: demo posts hidden.
 
 require_once get_template_directory() . '/inc/content/items.php';
 
@@ -188,6 +188,15 @@ function rowhome_content_set_photo( $type, $slug, $photo ) {
     return $photo_id;
 }
 
+/** Unpublish a post that still holds the demo text it was created with. It stays in wp-admin as a draft. */
+function rowhome_content_hide_demo( $slug ) {
+    $post = rowhome_content_find( 'post', $slug );
+    if ( ! $post || 'publish' !== $post->post_status || false === strpos( $post->post_content, 'This is placeholder content for the demo.' ) ) {
+        return 0;
+    }
+    return wp_update_post( array( 'ID' => $post->ID, 'post_status' => 'draft' ), true );
+}
+
 /** Every item to import: key => function that adds it. */
 function rowhome_content_steps() {
     $steps = array();
@@ -215,6 +224,11 @@ function rowhome_content_steps() {
     foreach ( rowhome_content_post_photos() as $slug => $photo ) {
         $steps[ 'postphoto:' . $slug ] = function () use ( $slug, $photo ) {
             return rowhome_content_set_photo( 'post', $slug, $photo );
+        };
+    }
+    foreach ( rowhome_content_demo_posts() as $slug ) {
+        $steps[ 'hide:' . $slug ] = function () use ( $slug ) {
+            return rowhome_content_hide_demo( $slug );
         };
     }
     return $steps;

@@ -126,6 +126,24 @@ function rowhome_content_post_photos() {
     );
 }
 
+/** Posts that went live with demo text instead of an article. */
+function rowhome_content_demo_posts() {
+    return array(
+        'how-fishtown-became-philadelphias-coolest-neighborhood',
+        'meet-the-woman-behind-philadelphias-biggest-real-estate-deal',
+        'yoga-on-the-schuylkill-free-classes-return-for-summer',
+        'inside-the-renovation-of-a-1920s-brewerytown-row-home',
+        'philadelphias-underground-supper-club-scene',
+        'street-art-walking-tour-fishtown-to-kensington',
+        'brides-guide-top-10-wedding-venues-in-philadelphia',
+        'the-lost-novels-of-philadelphia-a-writers-block-special',
+        'fashion-forward-philadelphia-designers-making-national-waves',
+        'weekend-getaway-cape-may-from-a-philadelphians-perspective',
+        'community-spotlight-the-volunteers-of-germantown',
+        'flashback-philadelphia-in-the-1970s',
+    );
+}
+
 /**
  * Stories, oldest first. 'date' is GMT. Optional homepage text: 'ribbon' (label), 'subtitle'
  * (line under the headline) and 'short' (stacked headline in the Business section).
