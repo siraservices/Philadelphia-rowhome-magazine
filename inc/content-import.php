@@ -268,6 +268,19 @@ function rowhome_magazine_import_content() {
 }
 add_action( 'admin_init', 'rowhome_magazine_import_content', 20 ); // After the page and section seeders.
 
+/**
+ * Clear the page cache once after each theme release. Otherwise visitors keep getting pages built
+ * by the old templates. Does nothing when LiteSpeed Cache isn't installed.
+ */
+function rowhome_magazine_purge_after_release() {
+    if ( get_option( 'rowhome_released_version' ) === ROWHOME_THEME_VERSION ) {
+        return;
+    }
+    update_option( 'rowhome_released_version', ROWHOME_THEME_VERSION );
+    do_action( 'litespeed_purge_all' );
+}
+add_action( 'admin_init', 'rowhome_magazine_purge_after_release', 30 );
+
 /** Tell administrators if the import is stuck. */
 function rowhome_content_notice() {
     $error = get_option( 'rowhome_content_error' );
