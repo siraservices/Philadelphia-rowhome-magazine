@@ -19,6 +19,16 @@ $rh_cover_base    = get_template_directory_uri() . '/assets/images/issues/';
 // Newest first. 'issuu' is the document slug on the Issuu profile.
 $magazine_issues = array(
     array(
+        'season'   => 'Fall 2026',
+        'months'   => 'October / November / December 2026',
+        'number'   => 'Vol. 73, Issue 83',
+        'title'    => 'Salute to Service 2026',
+        'blurb'    => 'Meet the 2026 Blue Sapphire and WishRock Award winners.',
+        'cover'    => 'fall-2026.jpg',
+        'issuu'    => 'prh_fall2026_6ddf2f4b31f8d8',
+        'featured' => true,
+    ),
+    array(
         'season'   => 'Summer 2026',
         'months'   => 'July / August / September 2026',
         'number'   => 'Vol. 72, Issue 82',
