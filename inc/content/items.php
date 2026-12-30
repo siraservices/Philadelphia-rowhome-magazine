@@ -73,6 +73,9 @@ function rowhome_content_photos() {
         'brownstone-steps'     => array( 'alt' => 'Brownstone steps lined with flower pots at a brick rowhome', 'caption' => 'AI-generated image. It doesn’t show the actual block' ),
         'bare-brick-room'      => array( 'alt' => 'Lumber and a work light beside a bare brick wall in an empty rowhome', 'caption' => 'AI-generated image. It doesn’t show the actual house' ),
         'wall-traces'          => array( 'alt' => 'Traces of a staircase and plastered rooms on an exposed brick wall', 'caption' => 'AI-generated image. It is not a historical photo' ),
+
+        // A real photo, public domain, since 2.4.3. The full frame is green-street-1963-full.jpg, used in the article.
+        'green-street-1963' => array( 'alt' => 'Patterned brick and tile, bracketed cornice and side bay of 2223 Green Street in 1963', 'caption' => 'Photo: Jack Boucher, Historic American Buildings Survey, Library of Congress, 1963', 'top' => true ),
     );
 }
 
@@ -350,26 +353,120 @@ function rowhome_content_corrections() {
 }
 
 /**
- * Posts taken offline on December 29, 2026 because the people, businesses, quotes or figures in them
- * could not be confirmed. Each comes back when a sourced version replaces it.
- * Old post slug => wording from the old version. If it's gone, someone already edited the post and it stays up.
+ * Posts whose people, quotes, businesses or figures could not be confirmed. They were hidden, then
+ * replaced by articles built on published sources. 'was' is text only the old version has.
+ * Old slug => new details; anything left out stays as it was.
  */
 function rowhome_content_unconfirmed_posts() {
     return array(
-        'the-hidden-soul-of-south-philadelphia-how-one-block-tells-the-story-of-a-city' => 'Maria Russo',
-        'philadelphias-tech-renaissance-why-startups-are-choosing-philly-over-silicon-valley' => 'Sarah Chen',
-        'the-running-revolution-how-philadelphia-became-americas-most-walkable-wellness-city' => 'Patricia Ogunleye',
-        'row-home-renaissance-the-neighborhoods-where-history-meets-modern-living' => 'Jennifer Walsh',
-        'beyond-the-cheesesteak-12-restaurants-redefining-philadelphia-dining-in-2026' => 'Craig LaBan',
-        'the-mural-capital-how-philadelphias-street-art-scene-conquered-the-art-world' => 'Jane Golden',
-        'the-best-new-coffee-shops-in-philadelphia-ranked' => 'Morning Ritual',
-        'facade-of-the-week-1-a-spring-garden-gem' => 'August Deibert',
-        'ask-a-contractor-1-a-south-philly-masonry-pro-on-what-makes-row-homes-different' => 'We are calling him Mike',
-        'row-home-archive-1-passyunk-square-1910-vs-today' => 'Anna Kowalski',
-        'new-neighbor-spotlight-1-a-kensington-first-timer' => 'Maya Torres',
-        'ask-a-contractor-2-53-row-homes-what-i-learned' => 'Marco Santelli',
-        'floor-plan-friday-1-a-west-philly-victorian-makeover' => '4712 Osage Avenue',
-        'renovation-diary-1-a-fishtown-shell-gets-new-life' => '1247 Frankford Avenue',
+        'renovation-diary-1-a-fishtown-shell-gets-new-life' => array(
+            'was'     => '1247 Frankford Avenue',
+            'slug'    => 'what-it-takes-to-bring-back-a-fishtown-shell',
+            'title'   => 'What It Takes to Bring Back a Fishtown Shell',
+            'excerpt' => 'You’ve walked past that boarded-up row home a hundred times. Before you buy it, here’s what you’ll deal with, in order.',
+            'tags'    => array( 'Fishtown', 'Renovation', 'Permits', 'Row Homes' ),
+            'date'    => '2026-12-29 05:10:00',
+        ),
+        'floor-plan-friday-1-a-west-philly-victorian-makeover' => array(
+            'was'     => '4712 Osage Avenue',
+            'slug'    => 'floor-plan-friday-1-inside-a-west-philly-victorian-from-1885',
+            'title'   => 'Floor Plan Friday #1: Inside a West Philly Victorian From 1885',
+            'excerpt' => 'An insurance man walked through a brand-new house on Spruce Street and wrote down every room. His report lets us take the same tour today.',
+            'tags'    => array( 'Floor Plan Friday', 'West Philadelphia', 'Victorian', 'History' ),
+            'date'    => '2026-12-29 05:25:00',
+        ),
+        'ask-a-contractor-2-53-row-homes-what-i-learned' => array(
+            'was'     => 'Marco Santelli',
+            'slug'    => 'how-to-hire-a-contractor-for-your-row-home',
+            'title'   => 'How to Hire a Contractor for Your Row Home',
+            'excerpt' => 'The number to look up, the deposit limit most people don’t know about and the questions to ask before you sign anything.',
+            'tags'    => array( 'Contractors', 'Renovation', 'Home Repair', 'Row Homes' ),
+            'date'    => '2026-12-29 05:40:00',
+        ),
+        'new-neighbor-spotlight-1-a-kensington-first-timer' => array(
+            'was'     => 'Maya Torres',
+            'slug'    => 'buying-your-first-row-home-in-kensington',
+            'title'   => 'Buying Your First Row Home in Kensington: A Starter Guide',
+            'excerpt' => 'What it costs, the class to take before you sign, the programs that can help and how to check a house and the ones beside it.',
+            'tags'    => array( 'Kensington', 'First-Time Buyers', 'Real Estate', 'Row Homes' ),
+            'date'    => '2026-12-29 05:55:00',
+        ),
+        'row-home-archive-1-passyunk-square-1910-vs-today' => array(
+            'was'     => 'Anna Kowalski',
+            'excerpt' => 'In 1910 there was a prison where the Acme is, a cemetery where kids now play ball, and “Passyunk Square” was the name of a park. A look at then and now.',
+            'tags'    => array( 'Row Home Archive', 'Passyunk Square', 'History', 'South Philadelphia' ),
+            'date'    => '2026-12-29 06:10:00',
+        ),
+        'ask-a-contractor-1-a-south-philly-masonry-pro-on-what-makes-row-homes-different' => array(
+            'was'     => 'We are calling him Mike',
+            'slug'    => 'repointing-101-brick-mortar-and-your-row-home',
+            'title'   => 'Repointing 101: Brick, Mortar and Your Row Home',
+            'excerpt' => 'How to tell when your brick needs work, what a good job looks like and the one mistake that can ruin an old wall.',
+            'tags'    => array( 'Repointing', 'Brick', 'Home Repair', 'Row Homes' ),
+            'dept'    => 'renovation-restoration',
+            'date'    => '2026-12-29 06:25:00',
+        ),
+        'facade-of-the-week-1-a-spring-garden-gem' => array(
+            'was'     => 'August Deibert',
+            'title'   => 'Facade of the Week #1: A Spring Garden Gem',
+            'excerpt' => 'Two windows wide, three stories tall and covered in pattern from top to bottom. Meet 2223 Green Street, built in 1880 by an architect who didn’t whisper.',
+            'tags'    => array( 'Facade of the Week', 'Spring Garden', 'Architecture', 'Willis Hale' ),
+            'photo'   => 'green-street-1963',
+            'date'    => '2026-12-29 06:40:00',
+        ),
+        'the-running-revolution-how-philadelphia-became-americas-most-walkable-wellness-city' => array(
+            'was'     => 'Patricia Ogunleye',
+            'slug'    => 'running-philadelphia-the-trails-the-clubs-and-the-big-races',
+            'title'   => 'Running Philadelphia: The Trails, the Clubs and the Big Races',
+            'excerpt' => 'A new bridge, miles of riverside trail and free clubs that meet all winter. Where to run in Philadelphia, who to go with and what to train for.',
+            'tags'    => array( 'Running', 'Trails', 'Fitness', 'Health' ),
+            'date'    => '2026-12-29 06:55:00',
+        ),
+        'philadelphias-tech-renaissance-why-startups-are-choosing-philly-over-silicon-valley' => array(
+            'was'     => 'Sarah Chen',
+            'slug'    => 'philadelphias-startup-scene-by-the-numbers',
+            'title'   => 'Philadelphia’s Startup Scene, by the Numbers',
+            'excerpt' => 'Billions in investment, fewer deals, great science and a tax everyone complains about. A plain look at how young companies are doing here.',
+            'tags'    => array( 'Startups', 'Business', 'Technology', 'Jobs' ),
+            'date'    => '2026-12-29 07:10:00',
+        ),
+        'the-hidden-soul-of-south-philadelphia-how-one-block-tells-the-story-of-a-city' => array(
+            'was'     => 'Maria Russo',
+            'title'   => 'The Hidden Soul of South Philadelphia: How One Street Tells the Story of a City',
+            'excerpt' => 'Italian butchers, Vietnamese kitchens and shops run by families from Puebla. Walk 9th Street and you can read the city’s history off the awnings.',
+            'tags'    => array( 'South Philadelphia', 'Italian Market', '9th Street', 'Immigration' ),
+            'date'    => '2026-12-29 07:25:00',
+        ),
+        'row-home-renaissance-the-neighborhoods-where-history-meets-modern-living' => array(
+            'was'     => 'Jennifer Walsh',
+            'title'   => 'Row Home Renaissance: The Neighborhoods Where History Meets Modern Living',
+            'excerpt' => 'Four in ten Philadelphia homes were built before 1940. Here’s where values have grown the most, what a house costs now and what’s worth keeping when you renovate.',
+            'tags'    => array( 'Real Estate', 'Row Homes', 'Renovation', 'Neighborhoods' ),
+            'date'    => '2026-12-29 07:40:00',
+        ),
+        'the-mural-capital-how-philadelphias-street-art-scene-conquered-the-art-world' => array(
+            'was'     => 'Jane Golden',
+            'slug'    => 'the-mural-capital-how-philadelphia-turned-its-walls-into-art',
+            'title'   => 'The Mural Capital: How Philadelphia Turned Its Walls Into Art',
+            'excerpt' => 'It started as a campaign against graffiti. Now the city has more than 4,500 murals. Here’s how it happened, and six to go see.',
+            'tags'    => array( 'Murals', 'Public Art', 'Mural Arts', 'History' ),
+            'date'    => '2026-12-29 07:55:00',
+        ),
+        'the-best-new-coffee-shops-in-philadelphia-ranked' => array(
+            'was'     => 'Morning Ritual',
+            'slug'    => 'six-newer-coffee-shops-to-try-in-philadelphia',
+            'title'   => 'Six Newer Coffee Shops to Try in Philadelphia',
+            'excerpt' => 'Vietnamese egg coffee, pumpernickel syrup and a library upstairs. Six shops that opened in 2025 and 2026, from Pennsport to Mt. Airy.',
+            'tags'    => array( 'Coffee', 'Cafés', 'Food', 'Neighborhoods' ),
+            'date'    => '2026-12-29 08:10:00',
+        ),
+        'beyond-the-cheesesteak-12-restaurants-redefining-philadelphia-dining-in-2026' => array(
+            'was'     => 'Craig LaBan',
+            'title'   => 'Beyond the Cheesesteak: 12 Philadelphia Restaurants to Know in 2026',
+            'excerpt' => 'A Beard Award winner in Fishtown, a Cambodian noodle house on 9th Street and a sandwich counter on Pine. Twelve places that show how wide the city’s cooking is.',
+            'tags'    => array( 'Restaurants', 'Dining', 'Food', 'Philadelphia' ),
+            'date'    => '2026-12-29 08:25:00',
+        ),
     );
 }
 

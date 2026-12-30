@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ROWHOME_CONTENT_VERSION', 6 ); // 2: photos for the older posts. 3: demo posts hidden. 4: demo posts rewritten. 5: seven posts corrected. 6: 14 unconfirmed posts hidden.
+define( 'ROWHOME_CONTENT_VERSION', 7 ); // 2: photos for the older posts. 3: demo posts hidden. 4: demo posts rewritten. 5: seven posts corrected. 6: 14 unconfirmed posts hidden. 7: those 14 replaced.
 
 require_once get_template_directory() . '/inc/content/items.php';
 
@@ -200,7 +200,7 @@ function rowhome_content_hide( $slug, $old_text ) {
 }
 
 /**
- * Replace the text of a post and publish it. Keeps the post's ID, section and photo.
+ * Replace the text of a post and publish it. Keeps the post's ID, and its section and photo unless new ones are given.
  * When the address changes, WordPress redirects the old one. Without a date or tags, those stay as they are.
  *
  * @param string $old_text Words only the old version has.
@@ -223,6 +223,20 @@ function rowhome_content_rewrite( $old_slug, $item, $old_text ) {
 
     if ( isset( $item['tags'] ) ) {
         wp_set_post_tags( $post->ID, $item['tags'] );
+    }
+    if ( isset( $item['dept'] ) ) {
+        $term = get_term_by( 'slug', $item['dept'], 'department_category' );
+        if ( ! $term ) {
+            return new WP_Error( 'rowhome_content', "Section {$item['dept']} does not exist yet." );
+        }
+        wp_set_object_terms( $post->ID, array( (int) $term->term_id ), 'department_category' );
+    }
+    if ( isset( $item['photo'] ) ) {
+        $photo_id = rowhome_content_add_photo( $item['photo'] );
+        if ( is_wp_error( $photo_id ) ) {
+            return $photo_id;
+        }
+        set_post_thumbnail( $post->ID, $photo_id );
     }
     $photo_id = get_post_thumbnail_id( $post->ID );
     if ( $photo_id && isset( $item['caption'] ) ) {
@@ -299,9 +313,12 @@ function rowhome_content_steps() {
             return rowhome_content_rewrite( $slug, $item, $item['was'] );
         };
     }
-    foreach ( rowhome_content_unconfirmed_posts() as $slug => $old_text ) {
-        $steps[ 'pull:' . $slug ] = function () use ( $slug, $old_text ) {
-            return rowhome_content_hide( $slug, $old_text );
+    foreach ( rowhome_content_unconfirmed_posts() as $slug => $item ) {
+        $steps[ 'pull:' . $slug ] = function () use ( $slug, $item ) {
+            return rowhome_content_hide( $slug, $item['was'] );
+        };
+        $steps[ 'replace:' . $slug ] = function () use ( $slug, $item ) {
+            return rowhome_content_rewrite( $slug, $item, $item['was'] );
         };
     }
     return $steps;
