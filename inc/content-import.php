@@ -8,7 +8,8 @@
  * - The lists are in inc/content/items.php, the text in inc/content/stories and inc/content/pages.
  * - Photos live in assets/images/library/ and are copied into the media library.
  * - Nothing that already exists is changed. If a slug is taken, that item is skipped.
- *   The one exception: posts that still hold the demo text are hidden, then replaced by real articles.
+ *   Two exceptions: posts that still hold the demo text are hidden, then replaced by real articles,
+ *   and posts with wrong facts are corrected, as long as the wrong text is still there.
  * - Everything created here carries the post meta `_rowhome_content_key`.
  *
  * @package RowHome_Magazine
@@ -19,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ROWHOME_CONTENT_VERSION', 4 ); // 2: photos for the older posts. 3: demo posts hidden. 4: demo posts rewritten.
+define( 'ROWHOME_CONTENT_VERSION', 5 ); // 2: photos for the older posts. 3: demo posts hidden. 4: demo posts rewritten. 5: seven posts corrected.
 
 require_once get_template_directory() . '/inc/content/items.php';
 
@@ -199,15 +200,16 @@ function rowhome_content_hide_demo( $slug ) {
 }
 
 /**
- * Replace a demo post with a real article and publish it. Keeps the post's ID, section and photo.
- * When the address changes, WordPress redirects the old one.
+ * Replace the text of a post and publish it. Keeps the post's ID, section and photo.
+ * When the address changes, WordPress redirects the old one. Without a date or tags, those stay as they are.
  *
- * @return int|WP_Error Post ID, or 0 when the demo text is gone because someone edited the post.
+ * @param string $old_text Words only the old version has.
+ * @return int|WP_Error Post ID, or 0 when the old text is gone because someone edited the post.
  */
-function rowhome_content_rewrite_demo( $old_slug, $item ) {
+function rowhome_content_rewrite( $old_slug, $item, $old_text ) {
     $slug = $item['slug'] ?? $old_slug;
     $post = rowhome_content_find( 'post', $old_slug );
-    if ( ! $post || false === strpos( $post->post_content, 'This is placeholder content for the demo.' ) ) {
+    if ( ! $post || false === strpos( $post->post_content, $old_text ) ) {
         return 0;
     }
     if ( $slug !== $old_slug && rowhome_content_find( 'post', $slug ) ) {
@@ -219,7 +221,9 @@ function rowhome_content_rewrite_demo( $old_slug, $item ) {
         return new WP_Error( 'rowhome_content', "Text for $slug is missing from the theme." );
     }
 
-    wp_set_post_tags( $post->ID, $item['tags'] );
+    if ( isset( $item['tags'] ) ) {
+        wp_set_post_tags( $post->ID, $item['tags'] );
+    }
     $photo_id = get_post_thumbnail_id( $post->ID );
     if ( $photo_id && isset( $item['caption'] ) ) {
         wp_update_post( wp_slash( array( 'ID' => $photo_id, 'post_excerpt' => $item['caption'] ) ) );
@@ -232,20 +236,23 @@ function rowhome_content_rewrite_demo( $old_slug, $item ) {
         }
     }
 
+    $new = array(
+        'ID'           => $post->ID,
+        'post_status'  => 'publish',
+        'post_title'   => $item['title'] ?? $post->post_title,
+        'post_name'    => $slug,
+        'post_excerpt' => $item['excerpt'] ?? $post->post_excerpt,
+        'post_content' => $content,
+        'meta_input'   => $meta,
+    );
+    if ( isset( $item['date'] ) ) {
+        $new['post_date_gmt'] = min( $item['date'], gmdate( 'Y-m-d H:i:s' ) ); // Never in the future.
+        $new['post_date']     = get_date_from_gmt( $new['post_date_gmt'] );
+        $new['edit_date']     = true;
+    }
+
     // Last, because replacing the text is what marks this post as finished.
-    $date = min( $item['date'], gmdate( 'Y-m-d H:i:s' ) ); // Never in the future.
-    return wp_update_post( wp_slash( array(
-        'ID'            => $post->ID,
-        'post_status'   => 'publish',
-        'post_title'    => $item['title'],
-        'post_name'     => $slug,
-        'post_excerpt'  => $item['excerpt'],
-        'post_content'  => $content,
-        'post_date_gmt' => $date,
-        'post_date'     => get_date_from_gmt( $date ),
-        'edit_date'     => true,
-        'meta_input'    => $meta,
-    ) ), true );
+    return wp_update_post( wp_slash( $new ), true );
 }
 
 /** Every item to import: key => function that adds it. */
@@ -284,7 +291,12 @@ function rowhome_content_steps() {
     }
     foreach ( rowhome_content_rewrites() as $slug => $item ) {
         $steps[ 'rewrite:' . $slug ] = function () use ( $slug, $item ) {
-            return rowhome_content_rewrite_demo( $slug, $item );
+            return rowhome_content_rewrite( $slug, $item, 'This is placeholder content for the demo.' );
+        };
+    }
+    foreach ( rowhome_content_corrections() as $slug => $item ) {
+        $steps[ 'correct:' . $slug ] = function () use ( $slug, $item ) {
+            return rowhome_content_rewrite( $slug, $item, $item['was'] );
         };
     }
     return $steps;

@@ -308,6 +308,47 @@ function rowhome_content_stories() {
     );
 }
 
+/**
+ * Posts that had wrong facts, corrected on December 29, 2026: old post slug => what changes.
+ * 'was' is wording from the wrong version. If it's gone, someone already edited the post and it is left alone.
+ */
+function rowhome_content_corrections() {
+    return array(
+        'why-philadelphia-row-homes-deserve-their-own-magazine' => array(
+            'was'     => 'there has never been a publication dedicated to them',
+            'excerpt' => 'Philadelphia’s row homes are not just houses. They are what makes the city look and feel like itself. Here’s why they deserve a magazine of their own.',
+        ),
+        'the-10-row-home-neighborhoods-you-need-to-know' => array(
+            'was' => 'in depth over our first year of publication',
+        ),
+        'block-portrait-the-2200-block-of-meredith-street' => array(
+            'was'     => 'runs east-west through the Graduate Hospital neighborhood',
+            'slug'    => 'block-portrait-the-2400-block-of-meredith-street',
+            'title'   => 'Block Portrait: The 2400 Block of Meredith Street',
+            'excerpt' => 'Three stories on one side, two on the other. A slow walk down a narrow Fairmount block a short way from the Art Museum.',
+        ),
+        'who-built-that-the-gridded-row-home-plan' => array(
+            'was' => 'James Dobson, a textile manufacturer',
+        ),
+        'block-portrait-the-east-passyunk-singing-fountain-block' => array(
+            'was'     => 'a small circular fountain installed in 1991',
+            'excerpt' => 'Where East Passyunk Avenue, 11th and Tasker streets meet, a former gas station lot became the corner where a fountain sings.',
+        ),
+        '5-things-to-do-in-philadelphia-this-weekend' => array(
+            'was'     => 'An incredible lineup this weekend featuring three Philly-based bands',
+            'title'   => '5 Things to Do on a Philadelphia Weekend, Any Time of Year',
+            'excerpt' => 'Five easy plans that work again and again, with a note on when each one is at its best.',
+        ),
+        'eagles-preview-what-to-watch-in-the-upcoming-season' => array(
+            'was'     => 'Training camp is underway',
+            'slug'    => 'eagles-2026-season-how-it-got-away',
+            'title'   => 'Eagles 2026: How the Season Got Away',
+            'excerpt' => 'A 2-0 start, seven straight losses and one great Thanksgiving. Looking back at a hard year for the Birds, with two games left.',
+            'date'    => '2026-12-29 05:05:00', // Just after midnight here, so it doesn't take over the homepage.
+        ),
+    );
+}
+
 /** Pages the site did not have. */
 function rowhome_content_pages() {
     return array(
