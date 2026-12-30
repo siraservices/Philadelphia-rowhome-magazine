@@ -18,6 +18,18 @@ the ownership tag and `/ads.txt` are built into the theme, and Google is reviewi
 2. In AdSense, open **Payments** and add the name and address Google should pay.
 3. Leave **Auto ads** off. They put extra ads in places the design doesn't plan for.
 
+### Consent pop-up for European visitors
+
+Google asks visitors in the EEA, UK and Switzerland before using their data for ads. The message was published
+on December 30, 2026 and loads through the AdSense code, so there is nothing to add to the theme. Change it in
+AdSense under **Privacy & messaging > European regulations**.
+
+- **Do not consent** sits next to **Consent** in every country. Keep it that way so saying no is as easy as yes.
+- **Optimize consent message** is off, so every European visitor gets the same message.
+- To see it from the US, open `https://rowhomemag.com/?fc=alwaysshow&fctype=gdpr` in a private window. It was
+  not showing yet an hour after publishing, while the site was still in review. Check again once the site is
+  approved, before counting on it.
+
 To use another account, change the numbers in **Ads > Google and networks**. What's saved there wins over
 the theme.
 
