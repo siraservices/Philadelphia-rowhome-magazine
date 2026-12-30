@@ -92,12 +92,10 @@ get_header();
                 <p><em>Philadelphia RowHome Magazine</em> is published by Philadelphia RowHome, Inc.</p>
                 <div class="about-team__grid">
                     <div class="team-card">
-                        <div class="team-card__avatar"><span class="rh-avatar rh-avatar--empty" aria-hidden="true"></span></div>
                         <h3 class="team-card__name">Dawn</h3>
                         <p class="team-card__role">Publisher</p>
                     </div>
                     <div class="team-card">
-                        <div class="team-card__avatar"><span class="rh-avatar rh-avatar--empty" aria-hidden="true"></span></div>
                         <h3 class="team-card__name">Dorette</h3>
                         <p class="team-card__role">Publisher</p>
                     </div>

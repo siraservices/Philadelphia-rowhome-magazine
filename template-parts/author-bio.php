@@ -13,11 +13,11 @@ $author_url = $author_id ? get_author_posts_url($author_id) : home_url('/');
 ?>
 
 <div class="author-bio-block">
+    <?php if ($author_photo = rowhome_photo_url($author_id)) : ?>
     <div class="author-bio-block__avatar">
-        <a href="<?php echo esc_url($author_url); ?>">
-            <?php echo get_avatar($author_id, 80); ?>
-        </a>
+        <a href="<?php echo esc_url($author_url); ?>"><img src="<?php echo esc_url($author_photo); ?>" alt="<?php echo esc_attr($author_name); ?>" width="80" height="80" loading="lazy"></a>
     </div>
+    <?php endif; ?>
     <div class="author-bio-block__info">
         <span class="author-bio-block__label"><?php esc_html_e('Written by', 'rowhome-magazine'); ?></span>
         <h4 class="author-bio-block__name">

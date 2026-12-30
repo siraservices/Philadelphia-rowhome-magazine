@@ -18,6 +18,12 @@
 .rh-ad ins.adsbygoogle[data-ad-status="unfilled"] ~ .rh-promo { display: grid; }
 .rh-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) .rh-ad__label { display: none; }
 
+/* No answer from Google yet (see rowhome_ad_fallback_script): our promo stands in, and a late ad takes its place. */
+.rh-ad.rh-ad--network.is-house:not(:has(ins.adsbygoogle[data-ad-status="filled"])) { min-height: 0; }
+.rh-ad.is-house:not(:has(ins.adsbygoogle[data-ad-status="filled"])) > .rh-promo { display: grid; }
+.rh-ad.is-house:not(:has(ins.adsbygoogle[data-ad-status="filled"])) > .rh-ad__label { display: none; }
+.rh-ad.is-house:not(:has(ins.adsbygoogle[data-ad-status="filled"])) > ins.adsbygoogle { position: absolute; inset: 0 0 auto; visibility: hidden; }
+
 /* Sponsor images keep their shape. */
 .rh-sponsor { display: block; text-align: center; }
 .rh-sponsor[hidden] { display: none; }
@@ -29,10 +35,17 @@
 .rh-with-sky__ad .rh-ad--tall { height: 100%; margin: 0; }
 .rh-with-sky__ad .rh-ad--sponsor, .rh-with-sky__ad .rh-ad--network { position: sticky; top: calc(var(--rh-header-h) + 20px); height: auto; }
 .rh-brides__ad .rh-ad, .rh-musicart__ad .rh-ad { height: 100%; margin: 0; }
+/* Google's script forces height: auto on its spots, so these stretch as grid items instead. */
+.rh-brides__ad, .rh-musicart__ad { display: grid; }
+.rh-brides__ad .rh-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]), .rh-musicart__ad .rh-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: grid; }
 .section-sidebar .rh-ad { margin-bottom: 36px; }
 .rh-sidebar-block .rh-ad { margin: 0; }
 .rh-article-footer-ad .rh-ad { margin: 0; }
 .rh-prose .rh-ad--article { clear: both; margin: 40px 0; padding: 18px 0; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; }
+
+/* Mid-story has no promo of its own, so without an ad it leaves no gap. */
+.rh-prose .rh-ad--article:not(:has(.rh-promo)):has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
+.rh-prose .rh-ad--article.is-house:not(:has(.rh-promo)):not(:has(ins.adsbygoogle[data-ad-status="filled"])) { margin: 0; padding: 0; border: 0; }
 
 /* ---------- RowHome promos ---------- */
 .rh-promo, .rh-promo:visited, .rh-promo:hover { color: var(--promo-ink); text-decoration: none; }

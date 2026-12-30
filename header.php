@@ -105,7 +105,7 @@ $rh_login_url = wp_login_url( is_singular() ? get_permalink() : home_url( '/' ) 
                             <?php if ( ! empty( $p['img'] ) ) : ?>
                                 <img src="<?php echo esc_url( $p['img'] ); ?>" alt="<?php echo esc_attr( $p['name'] ); ?>" loading="lazy" width="56" height="56">
                             <?php else : ?>
-                                <span class="rh-people__ph" aria-hidden="true"></span>
+                                <span class="rh-people__ph" aria-hidden="true"><?php echo esc_html( mb_substr( $p['name'], 0, 1 ) ); ?></span>
                             <?php endif; ?>
                             <span class="<?php echo $rh_named ? 'rh-people__name' : 'screen-reader-text'; ?>"><?php echo esc_html( $p['name'] ); ?></span>
                         </a>

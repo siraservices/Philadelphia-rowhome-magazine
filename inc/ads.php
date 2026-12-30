@@ -55,11 +55,14 @@ function rowhome_ad_shapes() {
 /** RowHome's AdSense account, used until something is saved under Ads > Google and networks. Not a secret: it's in every page's code. */
 define( 'ROWHOME_ADSENSE_PUBLISHER', 'pub-6329830361302081' );
 
+/** The ad units made in that account: "RowHome wide banner", "tall", "sidebar" and "in-article". */
+define( 'ROWHOME_ADSENSE_UNITS', array( 'leader' => '4431426210', 'tall' => '3118344542', 'square' => '8236664653', 'article' => '7913919389' ) );
+
 /** Saved settings, with every key present. A publisher ID in wp-config.php still works. */
 function rowhome_ad_settings() {
     $s = wp_parse_args(
         (array) get_option( 'rowhome_ads', array() ),
-        array( 'publisher' => ROWHOME_ADSENSE_PUBLISHER, 'units' => array(), 'codes' => array(), 'head' => '', 'adstxt' => '' )
+        array( 'publisher' => ROWHOME_ADSENSE_PUBLISHER, 'units' => ROWHOME_ADSENSE_UNITS, 'codes' => array(), 'head' => '', 'adstxt' => '' )
     );
     if ( ! $s['publisher'] && defined( 'GOOGLE_ADSENSE_PUBLISHER_ID' ) ) {
         $s['publisher'] = rowhome_ad_clean_publisher( GOOGLE_ADSENSE_PUBLISHER_ID );
@@ -151,6 +154,35 @@ function rowhome_ad_head() {
     }
 }
 add_action( 'wp_head', 'rowhome_ad_head', 5 );
+
+/**
+ * Google marks each ad "filled" or "unfilled", but says nothing if its script is blocked or the site isn't approved yet.
+ * If a spot on screen is still waiting after three seconds, show RowHome's promo. A late ad still replaces it (ads.css).
+ */
+function rowhome_ad_fallback_script() {
+    ?>
+<script>
+(function () {
+    var spots = document.querySelectorAll('.rh-ad--network');
+    function wait(spot) {
+        setTimeout(function () {
+            var ad = spot.querySelector('ins.adsbygoogle');
+            if (ad && !ad.getAttribute('data-ad-status')) spot.classList.add('is-house');
+        }, 3000);
+    }
+    if (!spots.length) return;
+    if (!('IntersectionObserver' in window)) { spots.forEach(wait); return; }
+    var seen = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { seen.unobserve(e.target); wait(e.target); }
+        });
+    }, { rootMargin: '600px 0px' });
+    spots.forEach(function (s) { seen.observe(s); });
+})();
+</script>
+    <?php
+}
+add_action( 'wp_footer', 'rowhome_ad_fallback_script', 50 );
 
 /** /ads.txt: tells ad buyers which networks may sell this site's space. */
 function rowhome_ad_txt() {
@@ -562,7 +594,7 @@ function rowhome_ad_settings_page() {
                     <td><input id="rh-unit-<?php echo esc_attr( $key ); ?>" class="regular-text" name="rowhome_ads[units][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( $s['units'][ $key ] ?? '' ); ?>" placeholder="1234567890"></td></tr>
                 <?php endforeach; ?>
             </table>
-            <p>After Google approves the site: in AdSense go to Ads, then By ad unit. Make three Display ads (wide, tall and sidebar) and one In-article ad. The number to copy is <code>data-ad-slot</code>.</p>
+            <p>These are already filled in for RowHome’s account. Only change them if you switch accounts or make new ad units. In AdSense the number is under Ads, then By ad unit, and is called <code>data-ad-slot</code>.</p>
 
             <h2>Another ad network (optional)</h2>
             <p>Paste code from a different network here. If a box has code in it, it’s used instead of Google for that shape.</p>

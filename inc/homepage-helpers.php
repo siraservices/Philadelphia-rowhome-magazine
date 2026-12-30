@@ -183,21 +183,15 @@ function rowhome_byline_text( $post = null, $prefix = 'by ' ) {
     return esc_html( $prefix . $name );
 }
 
-/**
- * Avatar markup (circular). Falls back to a gray disc.
- */
+/** A person's own photo, or '' if they haven't got one. (Gravatar would return a gray silhouette.) */
+function rowhome_photo_url( $user_id ) {
+    return $user_id ? (string) get_user_meta( $user_id, 'rowhome_google_avatar', true ) : '';
+}
+
+/** The author's round photo for a story, or '' if they haven't got one. */
 function rowhome_avatar_html( $post = null, $size = 56 ) {
-    if ( $post ) {
-        $post_id   = $post instanceof WP_Post ? $post->ID : (int) $post;
-        $author_id = (int) get_post_field( 'post_author', $post_id );
-        if ( $author_id ) {
-            $av = get_avatar( $author_id, $size, '', '', array( 'class' => 'rh-avatar__img', 'loading' => 'lazy' ) );
-            if ( $av ) {
-                return '<span class="rh-avatar">' . $av . '</span>';
-            }
-        }
-    }
-    return '<span class="rh-avatar rh-avatar--empty" aria-hidden="true"></span>';
+    $img = $post ? rowhome_photo_url( (int) get_post_field( 'post_author', $post ) ) : '';
+    return $img ? '<span class="rh-avatar"><img class="rh-avatar__img" src="' . esc_url( $img ) . '" alt="" width="' . (int) $size . '" height="' . (int) $size . '" loading="lazy"></span>' : '';
 }
 
 /**
@@ -416,11 +410,7 @@ function rowhome_people_list( $n = 12 ) {
     $out   = array();
     $users = get_users( array( 'has_published_posts' => array( 'post', 'department' ), 'number' => $n, 'orderby' => 'post_count', 'order' => 'DESC' ) );
     foreach ( $users as $u ) {
-        $img = get_user_meta( $u->ID, 'rowhome_google_avatar', true );
-        if ( ! $img ) {
-            $img = get_avatar_url( $u->ID, array( 'size' => 112 ) );
-        }
-        $out[] = array( 'name' => $u->display_name, 'url' => get_author_posts_url( $u->ID ), 'img' => $img );
+        $out[] = array( 'name' => $u->display_name, 'url' => get_author_posts_url( $u->ID ), 'img' => rowhome_photo_url( $u->ID ) );
     }
     return $out;
 }

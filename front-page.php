@@ -158,9 +158,9 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
                     </h3>
                     <p class="rh-business__sub"><?php echo wp_kses( $biz_sub, array( 'strong' => array(), 'b' => array() ) ); ?></p>
                     <p class="rh-business__by"><span><?php echo $biz_by; ?></span></p>
-                    <div class="rh-business__logo">
-                        <?php echo rowhome_avatar_html( $biz, 96 ); ?>
-                    </div>
+                    <?php if ( $biz_photo = rowhome_avatar_html( $biz, 96 ) ) : ?>
+                    <div class="rh-business__logo"><?php echo $biz_photo; ?></div>
+                    <?php endif; ?>
                 </div>
                 <div class="rh-business__content">
                     <div class="rh-business__images">
