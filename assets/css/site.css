@@ -111,13 +111,6 @@ body.rh-discover-open { overflow: hidden; }
 .search-submit { background: none; border: 0; color: #fff; cursor: pointer; }
 
 /* ---------- Generic pieces --------------------------------------------- */
-.rh-ad { background: var(--rh-ad-bg); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; margin: 0 0 28px; }
-.rh-ad--leader { min-height: 120px; }
-.rh-ad--sky { min-height: 100%; height: 100%; }
-.rh-ad--rect { min-height: 320px; height: 100%; }
-.rh-ad .ad-banner { width: 100%; height: 100%; min-height: inherit; display: flex; align-items: center; justify-content: center; }
-.rh-ad .ad-banner-label { font-family: var(--rh-display); font-size: 24px; color: #fff; }
-.rh-ad .adsense-container { width: 100%; }
 
 .rh-tagline { display: flex; align-items: center; gap: 18px; margin: 4px 0 24px; }
 .rh-tagline::before, .rh-tagline::after { content: ""; flex: 1; border-top: var(--rh-dotted); }
@@ -236,7 +229,6 @@ body.rh-discover-open { overflow: hidden; }
 
 /* ---------- Homepage layouts ------------------------------------------- */
 .rh-home { padding-top: 26px; }
-.rh-home > .rh-container > .rh-ad--leader, .rh-home .rh-container > .rh-tagline { }
 
 /* Hero */
 .rh-hero { margin: 0 0 30px; }
@@ -256,7 +248,6 @@ body.rh-discover-open { overflow: hidden; }
 .rh-with-sky { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 0 var(--rh-card-gap-col); margin-bottom: var(--rh-section-gap); }
 .rh-with-sky__ad { position: relative; padding-left: 0; }
 .rh-with-sky__ad::before { content: ""; position: absolute; left: calc(var(--rh-card-gap-col) / -2); top: 0; bottom: 0; border-left: var(--rh-dotted); }
-.rh-with-sky__ad .rh-ad { height: 100%; min-height: 640px; margin: 0; }
 .rh-with-sky .rh-section:last-child { margin-bottom: 0; }
 
 /* Hotspots */
@@ -330,11 +321,9 @@ body.rh-discover-open { overflow: hidden; }
 .rh-brides__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .rh-brides__ad { position: relative; }
 .rh-brides__ad::before { content: ""; position: absolute; left: calc(var(--rh-card-gap-col) / -2); top: 0; bottom: 0; border-left: var(--rh-dotted); }
-.rh-brides__ad .rh-ad { margin: 0; height: 100%; min-height: 420px; }
 
 /* Music & Art */
 .rh-musicart__layout { display: grid; grid-template-columns: 30% minmax(0, 1fr); gap: 0 var(--rh-card-gap-col); }
-.rh-musicart__ad .rh-ad { margin: 0; height: 100%; min-height: 360px; }
 .rh-musicart__layout > .rh-grid { position: relative; }
 .rh-musicart__layout > .rh-grid::before { content: ""; position: absolute; left: calc(var(--rh-card-gap-col) / -2); top: 0; bottom: 0; border-left: var(--rh-dotted); }
 
@@ -400,16 +389,13 @@ body.rh-discover-open { overflow: hidden; }
     .rh-grid--dotted > *:nth-child(2n+1)::before { display: none; }
     .rh-with-sky { grid-template-columns: 1fr; }
     .rh-with-sky__ad::before { display: none; }
-    .rh-with-sky__ad .rh-ad { position: static; min-height: 120px; margin-top: 8px; }
     .rh-hotspots__layout { grid-template-columns: 1fr; gap: 24px; }
     .rh-hotspots__image { max-width: 520px; }
     .rh-business__layout { grid-template-columns: 1fr; gap: 30px; }
     .rh-brides__row { grid-template-columns: 1fr; gap: 24px; }
     .rh-brides__ad::before { display: none; }
-    .rh-brides__ad .rh-ad { min-height: 120px; }
     .rh-musicart__layout { grid-template-columns: 1fr; gap: 24px; }
     .rh-musicart__layout > .rh-grid::before { display: none; }
-    .rh-musicart__ad .rh-ad { min-height: 120px; }
     .rh-footer__grid { grid-template-columns: 1fr 1fr; }
     .rh-footer__links { grid-column: 1 / -1; padding-left: 0; padding-top: 0; }
 }
@@ -433,8 +419,6 @@ body.rh-discover-open { overflow: hidden; }
     .rh-people__item { width: 44px; height: 44px; }
     .rh-discover__hotstrip { grid-template-columns: repeat(2, 1fr); }
 
-    .rh-ad--leader { min-height: 90px; }
-    .rh-ad .ad-banner-label { font-size: 18px; }
     .rh-tagline__text { font-size: 15px; white-space: normal; text-align: center; }
     .rh-hero__media { aspect-ratio: 4 / 3; }
     .rh-hero__overlay { padding: 18px; }
@@ -508,7 +492,6 @@ body.rh-discover-open { overflow: hidden; }
 .issues-archive__more a { color: var(--rh-accent); text-decoration: underline; }
 
 /* Section sidebar ad + subscribe cards */
-.section-sidebar .rh-ad--rect { height: auto; min-height: 320px; margin-bottom: 36px; }
 .subscribe-plan { display: flex; flex-direction: column; }
 .subscribe-plan__benefits { flex: 1; }
 

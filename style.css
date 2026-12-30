@@ -4,7 +4,7 @@ Theme URI: https://rowhomemag.com
 Author: RowHome Magazine LLC
 Author URI: https://rowhomemag.com
 Description: A modern, magazine-style WordPress theme for Philadelphia RowHome Magazine featuring department-based navigation, article grids, and responsive design.
-Version: 2.4.5
+Version: 2.5.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: rowhome-magazine
@@ -1019,59 +1019,6 @@ section {
     .featured-card-image-wrapper {
         height: 150px;
     }
-}
-
-/* ===========================
-   Advertisement Banners
-   =========================== */
-.ad-banner {
-    background-color: #5f8a8b;
-    text-align: center;
-    padding: clamp(30px, 5vw, 60px) clamp(15px, 3vw, 30px);
-    margin: clamp(15px, 2.5vw, 25px) 0;
-}
-
-/* Google AdSense container styles */
-.adsense-container {
-    background-color: transparent;
-    padding: clamp(15px, 2.5vw, 30px) clamp(10px, 2vw, 20px);
-}
-
-.adsense-container .adsbygoogle {
-    display: block;
-    margin: 0 auto;
-}
-
-/* Ensure ads don't break layout */
-.adsbygoogle {
-    display: block;
-    text-align: center;
-}
-
-.ad-banner-label {
-    color: #ffffff;
-    font-size: clamp(1rem, 2vw, 1.4rem);
-    font-weight: 300;
-    letter-spacing: clamp(1px, 0.15vw, 2px);
-    margin-bottom: 10px;
-}
-
-/* Hide label when ads are displayed */
-.adsense-container .ad-banner-label {
-    display: none;
-}
-
-.sidebar-ad {
-    height: 100%;
-}
-
-.vertical-ad {
-    height: 100%;
-    min-height: 500px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
 }
 
 /* ===========================

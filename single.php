@@ -229,9 +229,9 @@ $share_title    = rawurlencode(get_the_title());
         <aside class="rh-article-rail rh-article-rail--right rh-sidebar"
                aria-label="<?php esc_attr_e('Sidebar', 'rowhome-magazine'); ?>">
 
-            <!-- Sidebar ad (300×250) -->
+            <!-- Sidebar ad -->
             <div class="rh-sidebar-block">
-                <div class="rh-ad rh-ad--half" aria-label="<?php esc_attr_e('Advertisement', 'rowhome-magazine'); ?>">Advertisement</div>
+                <?php rowhome_ad( 'article_side_1' ); ?>
             </div>
 
             <!-- Stat cards -->
@@ -289,7 +289,7 @@ $share_title    = rawurlencode(get_the_title());
 
             <!-- Second sidebar ad -->
             <div class="rh-sidebar-block">
-                <div class="rh-ad rh-ad--half" aria-label="<?php esc_attr_e('Advertisement', 'rowhome-magazine'); ?>">Advertisement</div>
+                <?php rowhome_ad( 'article_side_2' ); ?>
             </div>
 
         </aside><!-- .rh-article-rail--right -->
@@ -297,10 +297,10 @@ $share_title    = rawurlencode(get_the_title());
     </div><!-- .rh-article-body -->
 </div><!-- .rh-container -->
 
-<!-- Footer banner ad (728×90) above RHFooter -->
+<!-- Banner above the footer -->
 <div class="rh-article-footer-ad">
     <div class="rh-container">
-        <div class="rh-ad rh-ad--banner" aria-label="<?php esc_attr_e('Advertisement', 'rowhome-magazine'); ?>">Advertisement</div>
+        <?php rowhome_ad( 'article_end' ); ?>
     </div>
 </div>
 

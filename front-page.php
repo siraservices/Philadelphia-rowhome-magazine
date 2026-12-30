@@ -22,7 +22,7 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
 
     <!-- 1. Leaderboard ad -->
     <div class="rh-container">
-        <?php rowhome_ad( 'leader' ); ?>
+        <?php rowhome_ad( 'home_top' ); ?>
     </div>
 
     <!-- 2. Tagline divider -->
@@ -125,7 +125,7 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
 
             </div>
             <aside class="rh-with-sky__ad" aria-label="Advertisement">
-                <?php rowhome_ad( 'sky' ); ?>
+                <?php rowhome_ad( 'home_tall' ); ?>
             </aside>
         </div>
 
@@ -211,7 +211,7 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
 
         <!-- 9. Tagline + leaderboard -->
         <?php rowhome_tagline_divider(); ?>
-        <?php rowhome_ad( 'leader' ); ?>
+        <?php rowhome_ad( 'home_middle' ); ?>
 
         <!-- 10. PRH MENU -->
         <section class="rh-section rh-menu" aria-labelledby="sec-menu">
@@ -292,7 +292,7 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
                     }
                     ?>
                 </div>
-                <aside class="rh-brides__ad" aria-label="Advertisement"><?php rowhome_ad( 'rect' ); ?></aside>
+                <aside class="rh-brides__ad" aria-label="Advertisement"><?php rowhome_ad( 'home_brides' ); ?></aside>
             </div>
         </section>
 
@@ -300,7 +300,7 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
         <section class="rh-section rh-musicart" aria-labelledby="sec-musicart">
             <?php rowhome_section_header( 'MUSIC & ART', array( 'link' => rowhome_dept_url( 'dept-music-art' ) ) ); ?>
             <div class="rh-musicart__layout">
-                <aside class="rh-musicart__ad" aria-label="Advertisement"><?php rowhome_ad( 'rect' ); ?></aside>
+                <aside class="rh-musicart__ad" aria-label="Advertisement"><?php rowhome_ad( 'home_music' ); ?></aside>
                 <div class="rh-grid rh-grid--3 rh-grid--dotted">
                     <?php
                     $ma_posts = rowhome_dept_posts( array( 'dept-music-art', 'dept-film' ), 3, $exclude );
@@ -321,7 +321,7 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
 
         <!-- 13. Tagline + leaderboard -->
         <?php rowhome_tagline_divider(); ?>
-        <?php rowhome_ad( 'leader' ); ?>
+        <?php rowhome_ad( 'home_bottom' ); ?>
 
         <!-- 14. PRH WRITERS BLOCK — 2 horizontal cards -->
         <section class="rh-section rh-writers" aria-labelledby="sec-writers">
@@ -335,17 +335,17 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
         <section class="rh-section rh-directory" aria-labelledby="sec-directory">
             <?php
             rowhome_section_header( "MAGAZINE AD'S DIRECTORY", array( 'link' => home_url( '/advertise/' ) ) );
-            $advertisers = rowhome_advertiser_tiles( 8 );
+            $advertisers = rowhome_ad_directory_tiles( 8 );
             ?>
             <div class="rh-directory__strip">
                 <?php foreach ( $advertisers as $ad ) : ?>
-                    <a class="rh-directory__tile" href="<?php echo esc_url( $ad['url'] ); ?>" <?php echo $ad['external'] ? 'target="_blank" rel="noopener sponsored"' : ''; ?> aria-label="<?php echo esc_attr( $ad['name'] ); ?>">
-                        <?php if ( $ad['img'] ) : ?>
-                            <img src="<?php echo esc_url( $ad['img'] ); ?>" alt="<?php echo esc_attr( $ad['name'] ); ?>" loading="lazy">
-                        <?php else : ?>
-                            <?php echo rowhome_placeholder_html( $ad['name'], '3/4' ); ?>
-                        <?php endif; ?>
-                    </a>
+                    <?php if ( ! $ad['img'] ) : ?>
+                        <a class="rh-directory__tile" href="<?php echo esc_url( $ad['url'] ); ?>"><span class="rh-directory__open">Your <em><?php echo esc_html( $ad['name'] ); ?></em> here</span></a>
+                    <?php elseif ( $ad['url'] ) : ?>
+                        <a class="rh-directory__tile" href="<?php echo esc_url( $ad['url'] ); ?>" target="_blank" rel="sponsored noopener"><img src="<?php echo esc_url( $ad['img'] ); ?>" alt="<?php echo esc_attr( $ad['name'] ); ?>" loading="lazy"></a>
+                    <?php else : ?>
+                        <span class="rh-directory__tile"><img src="<?php echo esc_url( $ad['img'] ); ?>" alt="<?php echo esc_attr( $ad['name'] ); ?>" loading="lazy"></span>
+                    <?php endif; ?>
                 <?php endforeach; ?>
             </div>
         </section>

@@ -13,12 +13,13 @@ if (!defined('ABSPATH')) {
 
 // Theme version — bump to bust caches on deploy.
 if (!defined('ROWHOME_THEME_VERSION')) {
-    define('ROWHOME_THEME_VERSION', '2.4.5');
+    define('ROWHOME_THEME_VERSION', '2.5.0');
 }
 
 // Homepage + shared helpers (cards, ribbons, departments, ads).
 require_once get_template_directory() . '/inc/homepage-helpers.php';
 require_once get_template_directory() . '/inc/sections.php';
+require_once get_template_directory() . '/inc/ads.php';
 require_once get_template_directory() . '/inc/content-import.php';
 
 /**
@@ -111,6 +112,9 @@ function rowhome_magazine_scripts() {
 
     // Site chrome + homepage (wireframe) — loads last so it wins.
     wp_enqueue_style('rowhome-site', get_template_directory_uri() . '/assets/css/site.css', array('rowhome-tokens', 'rowhome-magazine-style', 'rowhome-templates-style'), ROWHOME_THEME_VERSION);
+
+    // Ad spots
+    wp_enqueue_style('rowhome-ads', get_template_directory_uri() . '/assets/css/ads.css', array('rowhome-site'), ROWHOME_THEME_VERSION);
 
     // Scripts
     wp_enqueue_script('rowhome-magazine-scripts', get_template_directory_uri() . '/assets/js/main.js', array('jquery'), ROWHOME_THEME_VERSION, true);
@@ -554,109 +558,6 @@ function rowhome_magazine_lazy_load_images($attr, $attachment, $size) {
     return $attr;
 }
 add_filter('wp_get_attachment_image_attributes', 'rowhome_magazine_lazy_load_images', 10, 3);
-
-/**
- * Google AdSense Integration
- * 
- * Get your AdSense Publisher ID from: https://www.google.com/adsense/
- * Add it to wp-config.php: define('GOOGLE_ADSENSE_PUBLISHER_ID', 'ca-pub-XXXXXXXXXX');
- * Or set it in the theme customizer
- */
-
-/**
- * Get Google AdSense Publisher ID
- */
-function rowhome_magazine_get_adsense_publisher_id() {
-    // Check wp-config.php first
-    if (defined('GOOGLE_ADSENSE_PUBLISHER_ID')) {
-        return GOOGLE_ADSENSE_PUBLISHER_ID;
-    }
-    
-    // Check theme options
-    $publisher_id = get_theme_mod('google_adsense_publisher_id', '');
-    
-    // Return default if empty (you can set a default for testing)
-    return !empty($publisher_id) ? $publisher_id : '';
-}
-
-/**
- * Display Google AdSense Ad
- * 
- * @param string $ad_slot - The ad slot ID (e.g., '1234567890')
- * @param string $ad_format - The ad format: 'auto', 'horizontal', 'vertical', 'rectangle', 'square'
- * @param string $ad_size - The ad size: 'responsive', '728x90', '300x250', '300x600', etc.
- * @param string $ad_style - Additional CSS classes
- * @param bool $show_label - Whether to show "Advertisement" label
- */
-function rowhome_magazine_display_adsense_ad($ad_slot = '', $ad_format = 'auto', $ad_size = 'responsive', $ad_style = '', $show_label = false) {
-    $publisher_id = rowhome_magazine_get_adsense_publisher_id();
-    
-    // If no publisher ID or ad slot, show placeholder
-    if (empty($publisher_id) || empty($ad_slot)) {
-        $label_class = $show_label ? 'ad-banner-label' : '';
-        $style_class = !empty($ad_style) ? ' ' . esc_attr($ad_style) : '';
-        echo '<div class="ad-banner' . $style_class . '">';
-        if ($show_label) {
-            echo '<div class="' . $label_class . '">Web Banner</div>';
-        }
-        echo '</div>';
-        return;
-    }
-    
-    // Generate unique ID for this ad
-    $ad_id = 'adsense-' . sanitize_html_class($ad_slot) . '-' . uniqid();
-    
-    // Determine ad size attributes
-    $ad_size_attr = '';
-    if ($ad_size === 'responsive') {
-        $ad_size_attr = 'data-ad-format="' . esc_attr($ad_format) . '" data-full-width-responsive="true"';
-    } else {
-        $ad_size_attr = 'data-ad-format="' . esc_attr($ad_format) . '" data-ad-slot="' . esc_attr($ad_slot) . '"';
-        // Parse size if provided as "WIDTHxHEIGHT"
-        if (strpos($ad_size, 'x') !== false) {
-            list($width, $height) = explode('x', $ad_size);
-            $ad_size_attr .= ' style="display:inline-block;width:' . intval($width) . 'px;height:' . intval($height) . 'px;"';
-        }
-    }
-    
-    $style_class = !empty($ad_style) ? ' ' . esc_attr($ad_style) : '';
-    $label_class = $show_label ? 'ad-banner-label' : '';
-    
-    // Output the ad
-    echo '<div class="ad-banner adsense-container' . $style_class . '" id="' . esc_attr($ad_id) . '">';
-    
-    if ($show_label) {
-        echo '<div class="' . $label_class . '">Advertisement</div>';
-    }
-    
-    echo '<ins class="adsbygoogle"';
-    echo ' style="display:block;"';
-    echo ' data-ad-client="' . esc_attr($publisher_id) . '"';
-    echo ' data-ad-slot="' . esc_attr($ad_slot) . '"';
-    if ($ad_size === 'responsive') {
-        echo ' data-ad-format="' . esc_attr($ad_format) . '"';
-        echo ' data-full-width-responsive="true"';
-    } else {
-        echo ' data-ad-format="' . esc_attr($ad_format) . '"';
-    }
-    echo '></ins>';
-    echo '<script>';
-    echo '(adsbygoogle = window.adsbygoogle || []).push({});';
-    echo '</script>';
-    echo '</div>';
-}
-
-/**
- * Enqueue Google AdSense script in header
- */
-function rowhome_magazine_adsense_script() {
-    $publisher_id = rowhome_magazine_get_adsense_publisher_id();
-    
-    if (!empty($publisher_id)) {
-        echo '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' . esc_attr($publisher_id) . '" crossorigin="anonymous"></script>' . "\n";
-    }
-}
-add_action('wp_head', 'rowhome_magazine_adsense_script', 5);
 
 /**
  * AJAX handler for Section Landing Page - Load More

@@ -7,39 +7,6 @@
  */
 
 /* ===========================
-   Ad Slot (Reusable)
-   =========================== */
-.ad-slot {
-    background-color: #f0f0f0;
-    border: 2px dashed #ccc;
-    text-align: center;
-    padding: 40px 20px;
-    margin: 30px 0;
-    position: relative;
-}
-
-.ad-slot__label {
-    display: block;
-    font-family: var(--rh-display);
-    font-size: 0.75rem;
-    color: #999;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.ad-slot--sidebar {
-    min-height: 250px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.ad-slot--leaderboard {
-    min-height: 90px;
-    padding: 20px;
-}
-
-/* ===========================
    Author Bio Block (Reusable)
    =========================== */
 .author-bio-block {

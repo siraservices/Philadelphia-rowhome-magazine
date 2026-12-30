@@ -389,22 +389,6 @@ function rowhome_hotspots_sticker( $class = '' ) {
     return '<span class="rh-sticker ' . esc_attr( $class ) . '" aria-hidden="true"><span class="rh-sticker__text">Hot Spots</span></span>';
 }
 
-/**
- * Ad slot. Variants: leader (full-width banner), sky (tall sidebar), rect (square-ish).
- * Uses the existing AdSense helper so real ads render once a publisher ID exists.
- */
-function rowhome_ad( $variant = 'leader', $slot = '' ) {
-    $formats = array(
-        'leader' => array( 'horizontal', 'responsive' ),
-        'sky'    => array( 'vertical', 'responsive' ),
-        'rect'   => array( 'rectangle', 'responsive' ),
-    );
-    $f = isset( $formats[ $variant ] ) ? $formats[ $variant ] : $formats['leader'];
-    echo '<div class="rh-ad rh-ad--' . esc_attr( $variant ) . '">';
-    rowhome_magazine_display_adsense_ad( $slot, $f[0], $f[1], 'rh-ad__inner', true );
-    echo '</div>';
-}
-
 /* ------------------------------------------------------------------
  * Shared: inline SVG, departments, people
  * ---------------------------------------------------------------- */
@@ -440,58 +424,6 @@ function rowhome_people_list( $n = 12 ) {
     }
     while ( count( $out ) < $n ) {
         $out[] = array( 'name' => 'RowHome contributor', 'url' => home_url( '/about/' ), 'img' => '' );
-    }
-    return array_slice( $out, 0, $n );
-}
-
-/**
- * Advertiser tiles for the "Magazine Ad's Directory" strip.
- * Uses an `advertiser` post type if one exists; otherwise images dropped into
- * assets/images/advertisers/; otherwise gray placeholders.
- *
- * @return array[] { name, url, img, external }
- */
-function rowhome_advertiser_tiles( $n = 8 ) {
-    $out = array();
-
-    if ( post_type_exists( 'advertiser' ) ) {
-        $ads = get_posts( array( 'post_type' => 'advertiser', 'numberposts' => $n, 'post_status' => 'publish' ) );
-        foreach ( $ads as $ad ) {
-            $link = get_post_meta( $ad->ID, 'advertiser_url', true );
-            if ( ! $link && function_exists( 'get_field' ) ) {
-                $link = get_field( 'website', $ad->ID );
-            }
-            $out[] = array(
-                'name'     => get_the_title( $ad ),
-                'url'      => $link ? $link : get_permalink( $ad ),
-                'img'      => get_the_post_thumbnail_url( $ad, 'rowhome-small-card' ),
-                'external' => (bool) $link,
-            );
-        }
-    }
-
-    if ( empty( $out ) ) {
-        $dir   = get_template_directory() . '/assets/images/advertisers/';
-        $uri   = get_template_directory_uri() . '/assets/images/advertisers/';
-        $links = array(); // 'filename.jpg' => 'https://advertiser.example'
-        $files = glob( $dir . '*.{jpg,jpeg,png,webp}', GLOB_BRACE );
-        if ( $files ) {
-            sort( $files );
-            foreach ( array_slice( $files, 0, $n ) as $f ) {
-                $base = basename( $f );
-                $name = ucwords( str_replace( array( '-', '_' ), ' ', preg_replace( '/^\d+[-_]?|\.\w+$/', '', $base ) ) );
-                $out[] = array(
-                    'name'     => $name ? $name : 'Advertiser',
-                    'url'      => isset( $links[ $base ] ) ? $links[ $base ] : home_url( '/advertise/' ),
-                    'img'      => $uri . $base,
-                    'external' => isset( $links[ $base ] ),
-                );
-            }
-        }
-    }
-
-    while ( count( $out ) < $n ) {
-        $out[] = array( 'name' => 'Advertise with RowHome', 'url' => home_url( '/advertise/' ), 'img' => '', 'external' => false );
     }
     return array_slice( $out, 0, $n );
 }

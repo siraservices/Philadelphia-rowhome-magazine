@@ -215,7 +215,7 @@ wp_reset_postdata();
 
             <!-- Ad Slot -->
             <div class="sidebar-widget">
-                <?php rowhome_ad( 'rect', 'section-sidebar' ); ?>
+                <?php rowhome_ad( 'section_side' ); ?>
             </div>
 
             <!-- Popular in Section -->

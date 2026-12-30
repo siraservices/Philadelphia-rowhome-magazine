@@ -157,7 +157,7 @@ get_header();
                 <div class="section-header">
                     <h2 class="section-title">Print Advertising</h2>
                 </div>
-                <p>Philadelphia RowHome Magazine publishes six print issues per year, distributed to newsstands, coffee shops, bookstores, and community centers throughout Philadelphia and the surrounding suburbs. Print advertising offers a tactile, trusted format that complements digital campaigns.</p>
+                <p>Philadelphia RowHome Magazine publishes four print issues per year, distributed to newsstands, coffee shops, bookstores, and community centers throughout Philadelphia and the surrounding suburbs. Print advertising offers a tactile, trusted format that complements digital campaigns.</p>
 
                 <div class="advertise-print-options">
                     <div class="advertise-print-card">

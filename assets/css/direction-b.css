@@ -510,38 +510,6 @@
 }
 
 /* ===========================
-   Ad slots
-   Spec: §3.7
-   =========================== */
-
-.rh-ad {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px dashed color-mix(in srgb, var(--rh-rule) 30%, transparent);
-    background: repeating-linear-gradient(
-        135deg,
-        transparent,
-        transparent 10px,
-        color-mix(in srgb, var(--rh-rule) 4%, transparent) 10px,
-        color-mix(in srgb, var(--rh-rule) 4%, transparent) 20px
-    );
-    font-family: var(--rh-ui);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: .22em;
-    text-transform: uppercase;
-    color: var(--rh-mute);
-}
-
-.rh-ad--leader  { width: 970px; height: 90px; max-width: 100%; margin: 0 auto; }
-.rh-ad--banner  { width: 728px; height: 90px; max-width: 100%; margin: 0 auto; }
-.rh-ad--rect    { width: 300px; height: 300px; }
-.rh-ad--half    { width: 300px; height: 250px; }
-.rh-ad--skyscr  { width: 160px; height: 600px; }
-.rh-ad--native  { width: 100%; min-height: 120px; }
-
-/* ===========================
    NativeAd — Paid Partner Content
    Spec: §3.8
    =========================== */

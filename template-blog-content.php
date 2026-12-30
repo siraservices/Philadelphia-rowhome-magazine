@@ -48,7 +48,7 @@
 
         <!-- Ad Slot -->
         <div class="blog-post__ad">
-            <?php get_template_part('template-parts/ad-slot', null, array('position' => 'below-content', 'class' => 'ad-slot--leaderboard')); ?>
+            <?php rowhome_ad( 'article_end' ); ?>
         </div>
 
     </article>

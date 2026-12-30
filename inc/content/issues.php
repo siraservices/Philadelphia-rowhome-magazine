@@ -1,0 +1,112 @@
+<?php
+/**
+ * Print issues, newest first. 'issuu' is the document slug on the magazine's Issuu profile and
+ * 'cover' is a file in assets/images/issues/. The Issues page and the promo ads both read this.
+ *
+ * @package RowHome_Magazine
+ */
+
+return array(
+    array(
+        'season'   => 'Fall 2026',
+        'months'   => 'October / November / December 2026',
+        'number'   => 'Vol. 73, Issue 83',
+        'title'    => 'Salute to Service 2026',
+        'blurb'    => 'Meet the 2026 Blue Sapphire and WishRock Award winners.',
+        'cover'    => 'fall-2026.jpg',
+        'issuu'    => 'prh_fall2026_6ddf2f4b31f8d8',
+        'featured' => true,
+    ),
+    array(
+        'season'   => 'Summer 2026',
+        'months'   => 'July / August / September 2026',
+        'number'   => 'Vol. 72, Issue 82',
+        'title'    => 'Hot Spots 2026',
+        'blurb'    => 'Our annual Hot Spots guide, plus "Teach Our Children to Dream&hellip; One Wish at a Time."',
+        'cover'    => 'summer-2026.jpg',
+        'issuu'    => 'prh_summer2026v3',
+    ),
+    array(
+        'season'   => 'Spring 2026',
+        'months'   => 'April / May / June 2026',
+        'number'   => 'Vol. 71, Issue 81',
+        'title'    => 'America 250: All Eyes On Us',
+        'blurb'    => 'Philadelphia takes center stage for the nation&rsquo;s 250th birthday.',
+        'cover'    => 'spring-2026.jpg',
+        'issuu'    => 'prh_spring2026',
+    ),
+    array(
+        'season'   => 'Winter 2026',
+        'months'   => 'January / February / March 2026',
+        'number'   => 'Vol. 70, Issue 80',
+        'title'    => 'Foods from the Family Archives',
+        'blurb'    => 'Gran Caffe L&rsquo;Aquila and the recipes handed down through generations.',
+        'cover'    => 'winter-2026.jpg',
+        'issuu'    => 'prh_winter2025',
+    ),
+    array(
+        'season'   => 'Fall 2025',
+        'months'   => 'October / November / December 2025',
+        'number'   => 'Vol. 69, Issue 79',
+        'title'    => 'Salute to Service 2025',
+        'blurb'    => 'Meet the 2025 Blue Sapphire Award winners.',
+        'cover'    => 'fall-2025.jpg',
+        'issuu'    => 'prh_fall2025_54591a74bfb9c1',
+        'featured' => true,
+    ),
+    array(
+        'season'   => 'Summer 2025',
+        'months'   => 'July / August / September 2025',
+        'number'   => 'Vol. 68, Issue 78',
+        'title'    => 'Skinny Joey&rsquo;s Cheesesteaks',
+        'blurb'    => 'Hot Spots 2025, and a save-the-date for the Blue Sapphire Awards at Vie by Cescaphe.',
+        'cover'    => 'summer-2025.jpg',
+        'issuu'    => 'prh_summer2025',
+    ),
+    array(
+        'season'   => 'Spring 2025',
+        'months'   => 'April / May / June 2025',
+        'number'   => 'Vol. 67, Issue 77',
+        'title'    => 'Philadelphia Eagles Win Super Bowl LIX',
+        'blurb'    => 'Back to Broad Street with the Birds: more than a million fans love a parade.',
+        'cover'    => 'spring-2025.jpg',
+        'issuu'    => 'prh_spring2025',
+    ),
+    array(
+        'season'   => 'Winter 2025',
+        'months'   => 'January / February / March 2025',
+        'number'   => 'Vol. 66, Issue 76',
+        'title'    => 'The New King of Philly Combat Sports',
+        'blurb'    => 'Bare Knuckle Fighting Championship founder and president David Feldman.',
+        'cover'    => 'winter-2025.jpg',
+        'issuu'    => 'winter_2025',
+    ),
+    array(
+        'season'   => 'Fall 2024',
+        'months'   => 'October / November / December 2024',
+        'number'   => 'Vol. 65, Issue 75',
+        'title'    => 'Salute to Service 2024',
+        'blurb'    => 'The 2024 Blue Sapphire Award winners, in our 20th anniversary year.',
+        'cover'    => 'fall-2024.jpg',
+        'issuu'    => 'link_2_',
+        'featured' => true,
+    ),
+    array(
+        'season'   => 'Summer 2024',
+        'months'   => 'July / August / September 2024',
+        'number'   => 'Vol. 64, Issue 74',
+        'title'    => 'An Affair to Remember XVII',
+        'blurb'    => 'Save the date for the red carpet at Vie by Cescaphe, and the 2024 Blue Sapphire Award announcement.',
+        'cover'    => 'summer-2024.jpg',
+        'issuu'    => '1.-prh_summer2024_6',
+    ),
+    array(
+        'season'   => 'Spring 2024',
+        'months'   => 'April / May / June 2024',
+        'number'   => 'Vol. 63, Issue 73',
+        'title'    => 'The Building of a Magazine',
+        'blurb'    => 'Our 20th Anniversary Issue: two decades in the heart of South Philly.',
+        'cover'    => 'spring-2024.jpg',
+        'issuu'    => 'prh_spring2024',
+    ),
+);

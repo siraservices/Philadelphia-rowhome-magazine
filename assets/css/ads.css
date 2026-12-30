@@ -1,0 +1,104 @@
+/**
+ * Ad spots: sponsor ads, network ads and RowHome's own promos. Markup: inc/ads.php.
+ */
+
+.rh-ad { position: relative; container-type: inline-size; margin: 0 0 28px; }
+.rh-ad__label { display: block; margin: 0 0 6px; font-family: var(--rh-ui); font-size: 11px; line-height: 1.2; text-align: center; color: #666; }
+.rh-ad__staff { display: flex; align-items: center; justify-content: center; min-height: 90px; padding: 16px; border: 1px dashed #999; font-family: var(--rh-ui); font-size: 14px; text-align: center; color: #555; }
+.rh-ad__code { overflow: hidden; text-align: center; }
+
+/* Room is held for the ad so the page doesn't jump when it loads. */
+.rh-ad--network.rh-ad--leader { min-height: 108px; }
+.rh-ad--network.rh-ad--square { min-height: 268px; }
+.rh-ad--network.rh-ad--tall   { min-height: 618px; }
+
+/* Google had nothing to show: drop its box and label, bring back our promo. */
+.rh-ad--network > .rh-promo { display: none; }
+.rh-ad ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+.rh-ad ins.adsbygoogle[data-ad-status="unfilled"] ~ .rh-promo { display: grid; }
+.rh-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) .rh-ad__label { display: none; }
+
+/* Sponsor images keep their shape. */
+.rh-sponsor { display: block; text-align: center; }
+.rh-sponsor[hidden] { display: none; }
+.rh-sponsor img { display: inline-block; max-width: 100%; width: auto; height: auto; vertical-align: top; }
+.rh-ad--leader .rh-sponsor img { max-height: 250px; } /* A wrongly shaped image can't take over the page. */
+.rh-ad--tall .rh-sponsor img, .rh-ad--square .rh-sponsor img, .rh-ad--article .rh-sponsor img { max-height: 600px; }
+
+/* ---------- Where the spots sit ---------- */
+.rh-with-sky__ad .rh-ad--tall { height: 100%; margin: 0; }
+.rh-with-sky__ad .rh-ad--sponsor, .rh-with-sky__ad .rh-ad--network { position: sticky; top: calc(var(--rh-header-h) + 20px); height: auto; }
+.rh-brides__ad .rh-ad, .rh-musicart__ad .rh-ad { height: 100%; margin: 0; }
+.section-sidebar .rh-ad { margin-bottom: 36px; }
+.rh-sidebar-block .rh-ad { margin: 0; }
+.rh-article-footer-ad .rh-ad { margin: 0; }
+.rh-prose .rh-ad--article { clear: both; margin: 40px 0; padding: 18px 0; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; }
+
+/* ---------- RowHome promos ---------- */
+.rh-promo, .rh-promo:visited, .rh-promo:hover { color: var(--promo-ink); text-decoration: none; }
+.rh-promo {
+    --promo-ink: #fff; --promo-bg: #000; --promo-btn: var(--rh-accent); --promo-btn-ink: #fff;
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 18px;
+    height: 100%; min-height: 250px; padding: 24px; overflow: hidden; background: var(--promo-bg);
+}
+.rh-promo__in { display: contents; }
+.rh-promo:has(.rh-promo__cover) { grid-template-columns: minmax(0, 1fr) 40%; }
+.rh-promo--red    { --promo-bg: #d01226; --promo-btn: #fff; --promo-btn-ink: #000; }
+.rh-promo--yellow { --promo-bg: var(--rh-sticker); --promo-ink: #000; --promo-btn: #000; }
+.rh-promo--teal   { --promo-bg: #27565a; --promo-btn: #fff; --promo-btn-ink: #000; }
+.rh-promo--paper  { --promo-bg: #fff; --promo-ink: #000; --promo-btn: #000; border: 3px solid #000; }
+
+.rh-promo__copy { grid-column: 1 / -1; grid-row: 1; }
+.rh-promo__title { display: block; font-family: var(--rh-display); font-weight: 700; font-size: clamp(25px, 9.4cqi, 46px); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+.rh-promo__text { display: block; margin-top: 10px; font-family: var(--rh-body); font-size: clamp(17px, 4.6cqi, 21px); line-height: 1.32; }
+.rh-promo__cta { grid-column: 1; grid-row: 2; justify-self: start; align-self: end; padding: 10px 16px 8px; background: var(--promo-btn); color: var(--promo-btn-ink); font-family: var(--rh-ui); font-size: 16px; font-weight: 600; line-height: 1.1; }
+.rh-promo:hover .rh-promo__cta { text-decoration: underline; text-underline-offset: 4px; }
+.rh-promo:focus-visible { outline: 3px solid var(--rh-accent); outline-offset: 3px; }
+.rh-promo__cover { grid-column: 2; grid-row: 2; align-self: end; height: 128px; margin: 0 0 -24px; overflow: hidden; }
+.rh-promo__cover img { display: block; width: 100%; height: auto; }
+
+/* Tall: cover under the words, and the whole message follows the reader down the page. */
+@container (max-width: 299px) {
+    .rh-ad--tall .rh-promo { display: block; overflow: visible; padding: 28px 22px; }
+    .rh-ad--tall .rh-promo__in { display: flex; flex-direction: column; gap: 24px; position: sticky; top: calc(var(--rh-header-h) + 72px); }
+    .rh-ad--tall .rh-promo__cover { order: 2; align-self: stretch; height: auto; margin: 0; }
+    .rh-ad--tall .rh-promo__cta { order: 3; align-self: flex-start; }
+    .rh-ad--tall .rh-promo__title { font-size: 36px; }
+}
+
+/* Wide banners on a phone stay short, so they don't push the story down. */
+@container (max-width: 559px) {
+    .rh-ad--leader .rh-promo, .rh-ad--leader .rh-promo:has(.rh-promo__cover) { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 16px; min-height: 96px; padding: 14px 16px; }
+    .rh-ad--leader .rh-promo__cover, .rh-ad--leader .rh-promo__text { display: none; }
+    .rh-ad--leader .rh-promo__copy { grid-column: 1; }
+    .rh-ad--leader .rh-promo__title { font-size: 23px; }
+    .rh-ad--leader .rh-promo__cta { grid-column: 2; grid-row: 1; align-self: center; font-size: 15px; }
+}
+
+/* The big square spots on the homepage get bigger lettering. */
+@container (min-width: 380px) and (max-width: 559px) {
+    .rh-ad--square .rh-promo__title { font-size: 13.5cqi; }
+    .rh-ad--square .rh-promo__text { font-size: 22px; }
+}
+
+/* Wide: one row. */
+@container (min-width: 560px) {
+    .rh-promo, .rh-promo:has(.rh-promo__cover) { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 28px; min-height: 124px; padding: 18px 32px; }
+    .rh-promo:has(.rh-promo__cover) { grid-template-columns: 150px minmax(0, 1fr) auto; padding-left: 24px; }
+    .rh-promo__cover { grid-column: 1; grid-row: 1; align-self: start; height: 88px; margin: 0; }
+    .rh-promo:has(.rh-promo__cover) .rh-promo__copy { grid-column: 2; }
+    .rh-promo__copy { grid-column: 1; }
+    .rh-promo__title { font-size: clamp(27px, 3.4cqi, 42px); }
+    .rh-promo__text { margin-top: 6px; font-size: 19px; }
+    .rh-promo__cta { grid-column: -2; grid-row: 1; align-self: center; font-size: 17px; }
+}
+
+/* ---------- Directory strip ---------- */
+.rh-directory__tile { background: none; }
+.rh-directory__open { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 12px; background: #000; color: #fff; font-family: var(--rh-display); font-size: clamp(20px, 1.75vw, 26px); line-height: 1.1; text-align: center; }
+.rh-directory__open em { font-weight: 700; color: var(--rh-sticker); }
+.rh-directory__tile:hover .rh-directory__open { background: var(--rh-accent-2); }
+
+@media (max-width: 640px) {
+    .rh-directory__open { font-size: 26px; }
+}
