@@ -349,6 +349,30 @@ function rowhome_content_corrections() {
     );
 }
 
+/**
+ * Posts taken offline on December 29, 2026 because the people, businesses, quotes or figures in them
+ * could not be confirmed. Each comes back when a sourced version replaces it.
+ * Old post slug => wording from the old version. If it's gone, someone already edited the post and it stays up.
+ */
+function rowhome_content_unconfirmed_posts() {
+    return array(
+        'the-hidden-soul-of-south-philadelphia-how-one-block-tells-the-story-of-a-city' => 'Maria Russo',
+        'philadelphias-tech-renaissance-why-startups-are-choosing-philly-over-silicon-valley' => 'Sarah Chen',
+        'the-running-revolution-how-philadelphia-became-americas-most-walkable-wellness-city' => 'Patricia Ogunleye',
+        'row-home-renaissance-the-neighborhoods-where-history-meets-modern-living' => 'Jennifer Walsh',
+        'beyond-the-cheesesteak-12-restaurants-redefining-philadelphia-dining-in-2026' => 'Craig LaBan',
+        'the-mural-capital-how-philadelphias-street-art-scene-conquered-the-art-world' => 'Jane Golden',
+        'the-best-new-coffee-shops-in-philadelphia-ranked' => 'Morning Ritual',
+        'facade-of-the-week-1-a-spring-garden-gem' => 'August Deibert',
+        'ask-a-contractor-1-a-south-philly-masonry-pro-on-what-makes-row-homes-different' => 'We are calling him Mike',
+        'row-home-archive-1-passyunk-square-1910-vs-today' => 'Anna Kowalski',
+        'new-neighbor-spotlight-1-a-kensington-first-timer' => 'Maya Torres',
+        'ask-a-contractor-2-53-row-homes-what-i-learned' => 'Marco Santelli',
+        'floor-plan-friday-1-a-west-philly-victorian-makeover' => '4712 Osage Avenue',
+        'renovation-diary-1-a-fishtown-shell-gets-new-life' => '1247 Frankford Avenue',
+    );
+}
+
 /** Pages the site did not have. */
 function rowhome_content_pages() {
     return array(

@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ROWHOME_CONTENT_VERSION', 5 ); // 2: photos for the older posts. 3: demo posts hidden. 4: demo posts rewritten. 5: seven posts corrected.
+define( 'ROWHOME_CONTENT_VERSION', 6 ); // 2: photos for the older posts. 3: demo posts hidden. 4: demo posts rewritten. 5: seven posts corrected. 6: 14 unconfirmed posts hidden.
 
 require_once get_template_directory() . '/inc/content/items.php';
 
@@ -190,10 +190,10 @@ function rowhome_content_set_photo( $type, $slug, $photo ) {
     return $photo_id;
 }
 
-/** Unpublish a post that still holds the demo text it was created with. It stays in wp-admin as a draft. */
-function rowhome_content_hide_demo( $slug ) {
+/** Unpublish a post as long as it still holds the given old text. It stays in wp-admin as a draft. */
+function rowhome_content_hide( $slug, $old_text ) {
     $post = rowhome_content_find( 'post', $slug );
-    if ( ! $post || 'publish' !== $post->post_status || false === strpos( $post->post_content, 'This is placeholder content for the demo.' ) ) {
+    if ( ! $post || 'publish' !== $post->post_status || false === strpos( $post->post_content, $old_text ) ) {
         return 0;
     }
     return wp_update_post( array( 'ID' => $post->ID, 'post_status' => 'draft' ), true );
@@ -286,7 +286,7 @@ function rowhome_content_steps() {
     }
     foreach ( rowhome_content_demo_posts() as $slug ) {
         $steps[ 'hide:' . $slug ] = function () use ( $slug ) {
-            return rowhome_content_hide_demo( $slug );
+            return rowhome_content_hide( $slug, 'This is placeholder content for the demo.' );
         };
     }
     foreach ( rowhome_content_rewrites() as $slug => $item ) {
@@ -297,6 +297,11 @@ function rowhome_content_steps() {
     foreach ( rowhome_content_corrections() as $slug => $item ) {
         $steps[ 'correct:' . $slug ] = function () use ( $slug, $item ) {
             return rowhome_content_rewrite( $slug, $item, $item['was'] );
+        };
+    }
+    foreach ( rowhome_content_unconfirmed_posts() as $slug => $old_text ) {
+        $steps[ 'pull:' . $slug ] = function () use ( $slug, $old_text ) {
+            return rowhome_content_hide( $slug, $old_text );
         };
     }
     return $steps;
