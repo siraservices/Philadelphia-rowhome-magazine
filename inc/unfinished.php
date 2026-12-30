@@ -81,13 +81,16 @@ function rowhome_pictorial_has_photos( $post_id ) {
     ) );
 }
 
-/** Whether the page being shown is an empty section or an empty photo essay. */
+/** Whether the page being shown is an empty section, photo essay or list of photo essays. */
 function rowhome_is_unfinished() {
     if ( is_tax( 'department_category' ) ) {
         return ! rowhome_section_has_stories( get_queried_object()->slug );
     }
     if ( is_singular( 'pictorial' ) ) {
         return ! rowhome_pictorial_has_photos( get_queried_object_id() );
+    }
+    if ( is_post_type_archive( 'pictorial' ) || is_tax( 'gallery_category' ) ) {
+        return ! $GLOBALS['wp_query']->posts;
     }
     $slug = is_page() ? rowhome_section_page_slug( get_queried_object_id() ) : '';
     return $slug && ! rowhome_section_has_stories( $slug );
@@ -106,20 +109,51 @@ add_action( 'template_redirect', function () {
     }
 }, 0 );
 
-/** Leave unfinished pages out of the sitemap. */
+/** IDs of the published pages or photo essays that are unfinished. */
+function rowhome_unfinished_ids( $post_type ) {
+    static $cache = array();
+    if ( ! isset( $cache[ $post_type ] ) ) {
+        $cache[ $post_type ] = array_values( array_filter(
+            get_posts( array( 'post_type' => $post_type, 'posts_per_page' => -1, 'fields' => 'ids' ) ),
+            function ( $id ) use ( $post_type ) {
+                if ( 'pictorial' === $post_type ) {
+                    return ! rowhome_pictorial_has_photos( $id );
+                }
+                $slug = rowhome_section_page_slug( $id );
+                return $slug && ! rowhome_section_has_stories( $slug );
+            }
+        ) );
+    }
+    return $cache[ $post_type ];
+}
+
+/** Whether any photo essay is ready to show. */
+function rowhome_has_pictorials() {
+    return (int) wp_count_posts( 'pictorial' )->publish > count( rowhome_unfinished_ids( 'pictorial' ) );
+}
+
+/** Leave empty photo essays out of lists and search results. */
+add_action( 'pre_get_posts', function ( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && ( $query->is_search() || $query->is_post_type_archive( 'pictorial' ) || $query->is_tax( 'gallery_category' ) ) ) {
+        $query->set( 'post__not_in', array_merge( (array) $query->get( 'post__not_in' ), rowhome_unfinished_ids( 'pictorial' ) ) );
+    }
+} );
+
+/** Leave unfinished pages out of the sitemap: WordPress's own, then Yoast SEO's. */
 add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
-    if ( ! in_array( $post_type, array( 'page', 'pictorial' ), true ) ) {
-        return $args;
+    if ( in_array( $post_type, array( 'page', 'pictorial' ), true ) ) {
+        $args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? $args['post__not_in'] : array(), rowhome_unfinished_ids( $post_type ) );
     }
-    $skip = array();
-    foreach ( get_posts( array( 'post_type' => $post_type, 'posts_per_page' => -1, 'fields' => 'ids' ) ) as $id ) {
-        $slug = 'page' === $post_type ? rowhome_section_page_slug( $id ) : '';
-        if ( 'pictorial' === $post_type ? ! rowhome_pictorial_has_photos( $id ) : $slug && ! rowhome_section_has_stories( $slug ) ) {
-            $skip[] = $id;
-        }
-    }
-    $args['post__not_in'] = array_merge( isset( $args['post__not_in'] ) ? $args['post__not_in'] : array(), $skip );
     return $args;
+}, 10, 2 );
+add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', function ( $ids ) {
+    return array_merge( (array) $ids, rowhome_unfinished_ids( 'page' ), rowhome_unfinished_ids( 'pictorial' ) );
+} );
+add_filter( 'wpseo_sitemap_exclude_post_type', function ( $exclude, $post_type ) {
+    return $exclude || ( 'pictorial' === $post_type && ! rowhome_has_pictorials() );
+}, 10, 2 );
+add_filter( 'wpseo_sitemap_exclude_taxonomy', function ( $exclude, $taxonomy ) {
+    return $exclude || ( 'gallery_category' === $taxonomy && ! rowhome_has_pictorials() );
 }, 10, 2 );
 
 /** The menus list only sections with stories, so publishing or hiding one can change every page. */
