@@ -3,7 +3,7 @@
  * Homepage — 15 sections in the order of Omar's wireframe (website_Home).
  *
  * Content comes from department_category (dept-*) queries; every block
- * falls back to gray wireframe placeholders when a department is empty.
+ * leaves out cards and sections that have no story yet.
  * Card markup lives in inc/homepage-helpers.php.
  *
  * @package RowHome_Magazine
@@ -77,51 +77,40 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
                 <!-- 4. PRH LIFE -->
                 <section class="rh-section rh-life" aria-labelledby="sec-life">
                     <?php rowhome_section_header( 'LIFE', array( 'link' => rowhome_dept_url( 'dept-life' ) ) ); ?>
-                    <div class="rh-grid rh-grid--3 rh-grid--dotted">
                         <?php
                         // Flashback first (its ribbon reflects the real category), then Life.
                         $life_posts = rowhome_dept_posts( 'dept-flashback', 1, $exclude );
                         $life_more  = rowhome_dept_posts( 'dept-life', 3, array_merge( $exclude, wp_list_pluck( $life_posts, 'ID' ) ) );
                         $life_posts = array_slice( array_merge( $life_posts, $life_more ), 0, 3 );
-                        for ( $i = 0; $i < 3; $i++ ) {
-                            $p = isset( $life_posts[ $i ] ) ? $life_posts[ $i ] : null;
-                            rowhome_card( array(
-                                'post'   => $p,
-                                'ribbon' => ( $p ? '' : ( $i === 0 ? 'FLASHBACK' : 'LIFE' ) ),
-                                'prefer' => array( 'dept-flashback', 'dept-life' ),
-                                'words'  => 16,
-                            ) );
-                        }
+                        rowhome_card_grid( $life_posts, 3, array( 'prefer' => array( 'dept-flashback', 'dept-life' ), 'words' => 16 ) );
                         ?>
-                    </div>
                 </section>
 
-                <!-- 5. PRH HOT SPOTS (current year) -->
+                <!-- 5. PRH HOT SPOTS (current year), once it has a story -->
+                <?php
+                $hs = rowhome_dept_posts( 'dept-2025-hotspots', 1, $exclude );
+                $hs = $hs ? $hs[0] : null;
+                if ( $hs ) :
+                ?>
                 <section class="rh-section rh-hotspots" aria-labelledby="sec-hotspots">
                     <?php
                     rowhome_section_header( 'HOT SPOTS ' . date( 'Y' ), array(
                         'link'  => rowhome_dept_url( 'dept-2025-hotspots' ),
                         'extra' => '<span class="rh-script rh-script--red">Hot Spots</span>',
                     ) );
-                    $hs = rowhome_dept_posts( 'dept-2025-hotspots', 1, $exclude );
-                    $hs = $hs ? $hs[0] : null;
                     ?>
                     <div class="rh-hotspots__layout">
                         <div class="rh-hotspots__text">
-                            <?php if ( $hs ) : ?>
                                 <h3 class="rh-feature-title"><a href="<?php echo esc_url( get_permalink( $hs ) ); ?>"><?php echo esc_html( get_the_title( $hs ) ); ?></a></h3>
                                 <p class="rh-card__byline"><?php echo rowhome_byline_text( $hs ); ?></p>
                                 <div class="rh-prose"><?php echo wpautop( esc_html( wp_trim_words( get_the_excerpt( $hs ), 90, '&hellip;' ) ) ); ?></div>
-                            <?php else : ?>
-                                <?php echo rowhome_text_bars_html( 3, 'rh-bars--title rh-bars--lg' ); ?>
-                                <?php echo rowhome_text_bars_html( 12, 'rh-bars--excerpt' ); ?>
-                            <?php endif; ?>
                         </div>
                         <div class="rh-hotspots__image">
                             <?php echo rowhome_post_image_html( $hs, 'rowhome-article-card', 'Hot Spots', '7/8' ); ?>
                         </div>
                     </div>
                 </section>
+                <?php endif; ?>
 
             </div>
             <aside class="rh-with-sky__ad" aria-label="Advertisement">
@@ -196,17 +185,13 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
         <!-- 7. PRH HEALTH — 2 wide cards -->
         <section class="rh-section rh-health" aria-labelledby="sec-health">
             <?php rowhome_section_header( 'HEALTH', array( 'link' => rowhome_dept_url( 'dept-health' ) ) ); ?>
-            <div class="rh-grid rh-grid--2 rh-grid--dotted">
-                <?php rowhome_cards_for( 'dept-health', 2, array( 'ribbon' => 'HEALTH', 'ratio' => '16/9', 'words' => 26 ), $exclude ); ?>
-            </div>
+            <?php rowhome_card_grid( rowhome_dept_posts( 'dept-health', 2, $exclude ), 2, array( 'ribbon' => 'HEALTH', 'ratio' => '16/9', 'words' => 26 ) ); ?>
         </section>
 
         <!-- 8. PRH REAL ESTATE — 4 cards -->
         <section class="rh-section rh-realestate" aria-labelledby="sec-realestate">
             <?php rowhome_section_header( 'REAL ESTATE', array( 'link' => rowhome_dept_url( 'dept-real-estate' ) ) ); ?>
-            <div class="rh-grid rh-grid--4 rh-grid--dotted">
-                <?php rowhome_cards_for( 'dept-real-estate', 4, array( 'ribbon' => 'REAL ESTATE', 'ribbon_class' => 'rh-ribbon--sage', 'class' => 'rh-card--centered', 'words' => 14 ), $exclude ); ?>
-            </div>
+            <?php rowhome_card_grid( rowhome_dept_posts( 'dept-real-estate', 4, $exclude ), 4, array( 'ribbon' => 'REAL ESTATE', 'ribbon_class' => 'rh-ribbon--sage', 'class' => 'rh-card--centered', 'words' => 14 ) ); ?>
         </section>
 
         <!-- 9. Tagline + leaderboard -->
@@ -241,21 +226,15 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
                     </div>
                 </a>
             </div>
-            <div class="rh-grid rh-grid--4 rh-grid--dotted rh-menu__grid">
-                <?php
-                for ( $i = 1; $i <= 4; $i++ ) {
-                    $p = isset( $menu_posts[ $i ] ) ? $menu_posts[ $i ] : null;
-                    rowhome_card( array(
-                        'post'         => $p,
-                        'ribbon'       => 'MENU',
-                        'ribbon_class' => 'rh-ribbon--green',
-                        'sticker'      => rowhome_hotspots_sticker( 'rh-sticker--card' ),
-                        'class'        => 'rh-card--centered',
-                        'words'        => 14,
-                    ) );
-                }
-                ?>
-            </div>
+            <?php
+            rowhome_card_grid( array_slice( $menu_posts, 1 ), 4, array(
+                'ribbon'       => 'MENU',
+                'ribbon_class' => 'rh-ribbon--green',
+                'sticker'      => rowhome_hotspots_sticker( 'rh-sticker--card' ),
+                'class'        => 'rh-card--centered',
+                'words'        => 14,
+            ), 'rh-menu__grid' );
+            ?>
         </section>
 
         <!-- 11. PRH BRIDES GUIDE -->
@@ -284,14 +263,17 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
                 <div class="rh-brides__badge"><?php rowhome_philly_badge(); ?></div>
             </div>
             <div class="rh-brides__row">
-                <div class="rh-brides__thumbs">
-                    <?php
-                    for ( $i = 1; $i <= 8; $i++ ) {
-                        $p = isset( $brides[ $i ] ) ? $brides[ $i ] : null;
-                        rowhome_card( array( 'post' => $p, 'variant' => 'thumb', 'ribbon' => false, 'ratio' => '1/1' ) );
-                    }
-                    ?>
-                </div>
+                <?php if ( count( $brides ) > 4 ) : ?>
+                    <div class="rh-brides__thumbs">
+                        <?php
+                        foreach ( array_slice( $brides, 1 ) as $p ) {
+                            rowhome_card( array( 'post' => $p, 'variant' => 'thumb', 'ribbon' => false, 'ratio' => '1/1' ) );
+                        }
+                        ?>
+                    </div>
+                <?php else : // Too few for a wall of photos: show them as regular stories.
+                    rowhome_card_grid( array_slice( $brides, 1 ), 3, array( 'ribbon' => false, 'words' => 16 ) );
+                endif; ?>
                 <aside class="rh-brides__ad" aria-label="Advertisement"><?php rowhome_ad( 'home_brides' ); ?></aside>
             </div>
         </section>
@@ -301,21 +283,10 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
             <?php rowhome_section_header( 'MUSIC & ART', array( 'link' => rowhome_dept_url( 'dept-music-art' ) ) ); ?>
             <div class="rh-musicart__layout">
                 <aside class="rh-musicart__ad" aria-label="Advertisement"><?php rowhome_ad( 'home_music' ); ?></aside>
-                <div class="rh-grid rh-grid--3 rh-grid--dotted">
                     <?php
                     $ma_posts = rowhome_dept_posts( array( 'dept-music-art', 'dept-film' ), 3, $exclude );
-                    $ma_ph    = array( 'MUSIC', 'FILM', 'MUSIC' );
-                    for ( $i = 0; $i < 3; $i++ ) {
-                        $p = isset( $ma_posts[ $i ] ) ? $ma_posts[ $i ] : null;
-                        rowhome_card( array(
-                            'post'   => $p,
-                            'ribbon' => $p ? '' : $ma_ph[ $i ],
-                            'prefer' => array( 'dept-film', 'dept-music-art' ),
-                            'words'  => 16,
-                        ) );
-                    }
+                    rowhome_card_grid( $ma_posts, 3, array( 'prefer' => array( 'dept-film', 'dept-music-art' ), 'words' => 16 ) );
                     ?>
-                </div>
             </div>
         </section>
 
@@ -326,9 +297,10 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
         <!-- 14. PRH WRITERS BLOCK — 2 horizontal cards -->
         <section class="rh-section rh-writers" aria-labelledby="sec-writers">
             <?php rowhome_section_header( 'WRITERS BLOCK', array( 'link' => rowhome_dept_url( 'dept-writers-block' ) ) ); ?>
-            <div class="rh-grid rh-grid--2 rh-grid--dotted">
-                <?php rowhome_cards_for( 'dept-writers-block', 2, array( 'variant' => 'wide', 'ribbon' => false, 'avatar' => false, 'ratio' => '1/1', 'words' => 30 ), $exclude ); ?>
-            </div>
+            <?php
+            $writers = rowhome_dept_posts( 'dept-writers-block', 2, $exclude );
+            rowhome_card_grid( $writers, 2, array( 'variant' => 'wide', 'ribbon' => false, 'avatar' => false, 'ratio' => 1 === count( $writers ) ? '16/9' : '1/1', 'words' => 30 ) );
+            ?>
         </section>
 
         <!-- 15. PRH MAGAZINE AD'S DIRECTORY -->

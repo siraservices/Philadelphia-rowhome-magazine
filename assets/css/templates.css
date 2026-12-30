@@ -3642,3 +3642,5 @@
         white-space: nowrap;
     }
 }
+
+.section-articles__empty { grid-column: 1 / -1; margin: 0; padding: 12px 0 8px; font-size: 18px; color: #444; }

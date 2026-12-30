@@ -93,9 +93,12 @@ $rh_login_url = wp_login_url( is_singular() ? get_permalink() : home_url( '/' ) 
 
                 <div class="rh-discover__col rh-discover__people">
                     <h2 class="rh-discover__title">People</h2>
-                    <div class="rh-people">
+                    <?php
+                    $rh_people = rowhome_people_list( 12 );
+                    $rh_named  = count( $rh_people ) < 5; // A few people get their names shown; more become a wall of faces.
+                    ?>
+                    <div class="rh-people<?php echo $rh_named ? ' rh-people--named' : ''; ?>">
                         <?php
-                        $rh_people = rowhome_people_list( 12 );
                         foreach ( $rh_people as $p ) :
                         ?>
                         <a class="rh-people__item" href="<?php echo esc_url( $p['url'] ); ?>" title="<?php echo esc_attr( $p['name'] ); ?>">
@@ -104,7 +107,7 @@ $rh_login_url = wp_login_url( is_singular() ? get_permalink() : home_url( '/' ) 
                             <?php else : ?>
                                 <span class="rh-people__ph" aria-hidden="true"></span>
                             <?php endif; ?>
-                            <span class="screen-reader-text"><?php echo esc_html( $p['name'] ); ?></span>
+                            <span class="<?php echo $rh_named ? 'rh-people__name' : 'screen-reader-text'; ?>"><?php echo esc_html( $p['name'] ); ?></span>
                         </a>
                         <?php endforeach; ?>
                     </div>

@@ -69,9 +69,9 @@ function rowhome_ad_clean_publisher( $value ) {
     return preg_match( '/pub-(\d{10,20})/', (string) $value, $m ) ? 'pub-' . $m[1] : '';
 }
 
-/** Pages where network ads don't belong: errors, searches, and account pages. */
+/** Pages where network ads don't belong: errors, searches, account pages, and pages with nothing on them yet. */
 function rowhome_ad_networks_allowed() {
-    return ! is_404() && ! is_search() && ! is_feed() && ! is_preview()
+    return ! is_404() && ! is_search() && ! is_feed() && ! is_preview() && ! rowhome_is_unfinished()
         && ! is_page( array( 'my-account', 'welcome', 'login', 'register' ) )
         && ! is_page_template( array( 'template-my-account.php', 'template-welcome.php' ) );
 }

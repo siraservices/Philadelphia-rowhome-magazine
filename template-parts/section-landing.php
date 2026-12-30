@@ -28,35 +28,8 @@ if ( $section_term && function_exists( 'rowhome_sections' ) ) {
 }
 $section_description = $section_term ? $section_term->description : ( is_page() ? get_the_excerpt() : '' );
 
-// Map parent sections to their sub-department slugs (matches header navigation structure)
-// Keys and values listed without dept- prefix; lookup tries both forms.
-$section_children_map = array(
-    'life'      => array('health', 'fashion', 'brides-guide', 'community', 'writers-block'),
-    'business'  => array('real-estate', 'tech', 'education', 'politics'),
-    'arts'      => array('music-art', 'film', 'flashback', 'history'),
-    'lifestyle' => array('menu', 'travel', '2025-hotspots', 'events'),
-);
-
-// Build array of all term IDs to query (parent + children)
-$section_term_ids = array();
-if ($section_term) {
-    $section_term_ids[] = $section_term->term_id;
-    // Normalize slug: strip dept- prefix for map lookup
-    $current_slug = $section_term->slug;
-    $map_key = preg_replace('/^dept-/', '', $current_slug);
-    if (isset($section_children_map[$map_key])) {
-        foreach ($section_children_map[$map_key] as $child_slug) {
-            // Try bare slug first, then dept- prefixed
-            $child_term = get_term_by('slug', $child_slug, 'department_category');
-            if (!$child_term) {
-                $child_term = get_term_by('slug', 'dept-' . $child_slug, 'department_category');
-            }
-            if ($child_term) {
-                $section_term_ids[] = $child_term->term_id;
-            }
-        }
-    }
-}
+// This section and the sub-sections it also shows.
+$section_term_ids = rowhome_section_term_ids( $section_term );
 
 // Build the tax_query used by all queries on this page
 $section_tax_query = !empty($section_term_ids) ? array(
@@ -191,9 +164,15 @@ wp_reset_postdata();
                         wp_reset_postdata();
                     elseif ( ! $exclude_ids ) : // Not when the only article is the one featured above.
                     ?>
-                        <p style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #666;">
-                            <?php esc_html_e('No articles found in this section yet.', 'rowhome-magazine'); ?>
-                        </p>
+                        <p class="section-articles__empty"><?php esc_html_e( 'Nothing in this section yet. Here are our latest stories.', 'rowhome-magazine' ); ?></p>
+                        <?php
+                        $latest_query = new WP_Query( array( 'post_type' => array( 'post', 'department' ), 'posts_per_page' => 6, 'ignore_sticky_posts' => true ) );
+                        while ( $latest_query->have_posts() ) {
+                            $latest_query->the_post();
+                            get_template_part( 'template-parts/content-article-card', null, array( 'show_excerpt' => true, 'excerpt_length' => 15, 'show_author' => true ) );
+                        }
+                        wp_reset_postdata();
+                        ?>
                     <?php endif; ?>
                 </div>
 

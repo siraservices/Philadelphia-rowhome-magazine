@@ -334,16 +334,16 @@ function rowhome_card( $a = array() ) {
     echo '</a></article>';
 }
 
-/**
- * Render N cards for a department, padding with placeholders.
- */
-function rowhome_cards_for( $slugs, $n, $card_args = array(), $exclude = array() ) {
-    $posts = rowhome_dept_posts( $slugs, $n, $exclude );
-    for ( $i = 0; $i < $n; $i++ ) {
-        $post = isset( $posts[ $i ] ) ? $posts[ $i ] : null;
+/** Render a grid of cards, one column per story up to $columns. Prints nothing without stories. */
+function rowhome_card_grid( $posts, $columns, $card_args = array(), $class = '' ) {
+    if ( ! $posts ) {
+        return;
+    }
+    echo '<div class="rh-grid rh-grid--' . min( $columns, count( $posts ) ) . ' rh-grid--dotted ' . esc_attr( $class ) . '">';
+    foreach ( $posts as $post ) {
         rowhome_card( array_merge( $card_args, array( 'post' => $post ) ) );
     }
-    return $posts;
+    echo '</div>';
 }
 
 /* ------------------------------------------------------------------
@@ -408,7 +408,7 @@ function rowhome_inline_svg( $rel_path ) {
 
 
 /**
- * People for the Discover panel: authors with published posts, padded with placeholders.
+ * People for the Discover panel: authors with published posts.
  *
  * @return array[] { name, url, img }
  */
@@ -422,8 +422,5 @@ function rowhome_people_list( $n = 12 ) {
         }
         $out[] = array( 'name' => $u->display_name, 'url' => get_author_posts_url( $u->ID ), 'img' => $img );
     }
-    while ( count( $out ) < $n ) {
-        $out[] = array( 'name' => 'RowHome contributor', 'url' => home_url( '/about/' ), 'img' => '' );
-    }
-    return array_slice( $out, 0, $n );
+    return $out;
 }

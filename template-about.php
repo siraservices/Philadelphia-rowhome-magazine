@@ -66,9 +66,10 @@ get_header();
                         array( 'Writer&rsquo;s Block', 'local authors and literary work', 'dept-writers-block' ),
                     );
                     foreach ( $rh_about_depts as $d ) :
+                        $rh_has_stories = rowhome_section_has_stories( $d[2] );
                     ?>
                     <div class="about-mission__block">
-                        <h3><a href="<?php echo esc_url( rowhome_dept_url( $d[2] ) ); ?>"><?php echo $d[0]; ?></a></h3>
+                        <h3><?php if ( $rh_has_stories ) : ?><a href="<?php echo esc_url( rowhome_dept_url( $d[2] ) ); ?>"><?php echo $d[0]; ?></a><?php else : echo $d[0]; endif; ?></h3>
                         <p><?php echo $d[1]; ?></p>
                     </div>
                     <?php endforeach; ?>

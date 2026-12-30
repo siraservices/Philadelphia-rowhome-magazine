@@ -192,6 +192,9 @@ function rowhome_departments() {
     }
     usort( $rest, function ( $a, $b ) { return strcasecmp( $a['name'], $b['name'] ); } );
 
-    $cache = array_merge( $out, $rest );
+    // Sections with nothing to read stay out of the menu until their first story.
+    $cache = array_values( array_filter( array_merge( $out, $rest ), function ( $d ) {
+        return rowhome_section_has_stories( $d['slug'] );
+    } ) );
     return $cache;
 }

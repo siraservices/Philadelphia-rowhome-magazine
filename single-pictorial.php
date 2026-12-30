@@ -55,38 +55,27 @@ $total  = count($images);
 /**
  * Return a normalised frame array from a WP attachment object.
  *
- * @param WP_Post|null $img  Attachment post or null.
- * @param string       $size Image size slug for src.
- * @param int          $idx  1-based seed for picsum placeholder.
+ * @param WP_Post $img  Attachment post.
+ * @param string  $size Image size slug for src.
  * @return array
  */
-function rh_pictorial_frame($img, $size, $idx) {
-    if ($img) {
-        $url   = wp_get_attachment_image_url($img->ID, $size);
-        $alt   = get_post_meta($img->ID, '_wp_attachment_image_alt', true);
-        if (!$alt) $alt = $img->post_title ?: __('Gallery photo', 'rowhome-magazine');
-        return array(
-            'url'   => $url ?: '',
-            'alt'   => $alt,
-            'title' => $img->post_title ?: '',
-            'place' => $img->post_excerpt ?: '',   // Caption field
-            'time'  => trim(wp_strip_all_tags($img->post_content ?: '')), // Description field
-        );
-    }
-    // Placeholder for empty slots
+function rh_pictorial_frame($img, $size) {
+    $url = wp_get_attachment_image_url($img->ID, $size);
+    $alt = get_post_meta($img->ID, '_wp_attachment_image_alt', true);
+    if (!$alt) $alt = $img->post_title ?: __('Gallery photo', 'rowhome-magazine');
     return array(
-        'url'   => 'https://picsum.photos/seed/rhframe' . $idx . '/1600/900',
-        'alt'   => 'Philadelphia scene',
-        'title' => 'Philadelphia',
-        'place' => 'Philadelphia, PA',
-        'time'  => '',
+        'url'   => $url ?: '',
+        'alt'   => $alt,
+        'title' => $img->post_title ?: '',
+        'place' => $img->post_excerpt ?: '',   // Caption field
+        'time'  => trim(wp_strip_all_tags($img->post_content ?: '')), // Description field
     );
 }
 
 // Slice groups (0-based)
-$g_full1  = array($images[0] ?? null, $images[1] ?? null, $images[2] ?? null);
-$g_tiles  = array($images[3] ?? null, $images[4] ?? null, $images[5] ?? null, $images[6] ?? null);
-$g_full2  = array($images[7] ?? null, $images[8] ?? null);
+$g_full1  = array_slice($images, 0, 3);
+$g_tiles  = array_slice($images, 3, 4);
+$g_full2  = array_slice($images, 7, 2);
 
 // Caption sides for the five FullbleedFrames (left/right pattern)
 // Group 1: left, right, left — Group 2: right, left
@@ -115,7 +104,7 @@ $caption_sides = array('left', 'right', 'left', 'right', 'left');
      2. FullbleedFrame ×3 — left / right / left
      ====================================================== -->
 <?php foreach ($g_full1 as $i => $img) :
-    $f    = rh_pictorial_frame($img, 'full', $i + 1);
+    $f    = rh_pictorial_frame($img, 'full');
     $side = $caption_sides[$i];
 ?>
 <div class="rh-fullbleed-frame rh-fullbleed-frame--<?php echo esc_attr($side); ?>">
@@ -145,10 +134,11 @@ $caption_sides = array('left', 'right', 'left', 'right', 'left');
 <!-- ======================================================
      3. Two-up tile spread — 2×2 grid, black bg, 1:1 crops
      ====================================================== -->
+<?php if ($g_tiles) : ?>
 <section class="rh-pictorial-tile-spread">
     <div class="rh-pictorial-tile-spread__grid">
         <?php foreach ($g_tiles as $j => $img) :
-            $f = rh_pictorial_frame($img, 'rowhome-gallery', $j + 4);
+            $f = rh_pictorial_frame($img, 'rowhome-gallery');
         ?>
         <div class="rh-pictorial-tile-spread__item">
             <?php if ($f['url']) : ?>
@@ -175,6 +165,7 @@ $caption_sides = array('left', 'right', 'left', 'right', 'left');
         <?php endforeach; ?>
     </div>
 </section>
+<?php endif; ?>
 
 <!-- ======================================================
      4. Pull quote — centered, 60px italic display serif
@@ -190,7 +181,7 @@ $caption_sides = array('left', 'right', 'left', 'right', 'left');
      ====================================================== -->
 <?php foreach ($g_full2 as $k => $img) :
     $frame_idx = 3 + $k; // continues at index 3 in caption_sides array
-    $f    = rh_pictorial_frame($img, 'full', $k + 8);
+    $f    = rh_pictorial_frame($img, 'full');
     $side = $caption_sides[$frame_idx];
 ?>
 <div class="rh-fullbleed-frame rh-fullbleed-frame--<?php echo esc_attr($side); ?>">
