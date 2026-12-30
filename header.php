@@ -1,8 +1,7 @@
 <?php
 /**
- * Site header — black bar, ROWHOME nameplate, Discover mega-menu,
- * Subscribe / search / Log In, red rule, secondary nav. Sticky.
- * Matches Omar's wireframe (website_Home, top).
+ * Site header — black bar: Discover on the left, ROWHOME nameplate in the middle,
+ * Log In / Subscribe / search on the right. Secondary nav, red rule. Sticky.
  *
  * @package RowHome_Magazine
  * @since 2.1.0
@@ -40,22 +39,17 @@ $rh_login_url = wp_login_url( is_singular() ? get_permalink() : home_url( '/' ) 
         <div class="rh-container rh-header__row">
 
             <div class="rh-header__left">
-                <a class="rh-nameplate" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="RowHome Magazine — home">
-                    <?php echo rowhome_inline_svg( 'brand/rowhome-wordmark.svg' ); ?>
-                </a>
                 <button id="discover-toggle" class="rh-btn-outline rh-discover-btn" type="button" aria-expanded="false" aria-controls="discover-panel">
                     <span class="rh-discover-btn__label" data-open="Discover" data-close="Close">Discover</span>
                     <span class="rh-discover-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
                 </button>
             </div>
 
+            <a class="rh-nameplate" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="RowHome Magazine — home">
+                <?php echo rowhome_inline_svg( 'brand/rowhome-wordmark.svg' ); ?>
+            </a>
+
             <div class="rh-header__right">
-                <div class="rh-header__subscribe">
-                    <a href="<?php echo esc_url( home_url( '/subscribe/' ) ); ?>" class="rh-btn-outline rh-btn-subscribe">Subscribe</a>
-                    <button id="search-toggle" class="rh-btn-outline rh-btn-search" type="button" aria-label="Open search" aria-controls="search-overlay" aria-expanded="false">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><path d="m21 21-4.6-4.6"></path></svg>
-                    </button>
-                </div>
                 <?php if ( $rh_logged_in ) : ?>
                 <div class="rh-user">
                     <button class="rh-user__btn" type="button" aria-expanded="false" aria-controls="user-dropdown" aria-label="Account menu">
@@ -72,6 +66,12 @@ $rh_login_url = wp_login_url( is_singular() ? get_permalink() : home_url( '/' ) 
                 <?php else : ?>
                 <a href="<?php echo esc_url( $rh_login_url ); ?>" class="rh-login">Log In</a>
                 <?php endif; ?>
+                <div class="rh-header__subscribe">
+                    <a href="<?php echo esc_url( home_url( '/subscribe/' ) ); ?>" class="rh-btn-outline rh-btn-subscribe">Subscribe</a>
+                    <button id="search-toggle" class="rh-btn-outline rh-btn-search" type="button" aria-label="Open search" aria-controls="search-overlay" aria-expanded="false">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><path d="m21 21-4.6-4.6"></path></svg>
+                    </button>
+                </div>
             </div>
 
         </div>
