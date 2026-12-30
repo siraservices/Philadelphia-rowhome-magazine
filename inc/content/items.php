@@ -312,7 +312,7 @@ function rowhome_content_stories() {
 }
 
 /**
- * Posts that had wrong facts, corrected on December 29, 2026: old post slug => what changes.
+ * Posts that had wrong facts, corrected on December 29 and 30, 2026: old post slug => what changes.
  * 'was' is wording from the wrong version. If it's gone, someone already edited the post and it is left alone.
  */
 function rowhome_content_corrections() {
@@ -348,6 +348,41 @@ function rowhome_content_corrections() {
             'title'   => 'Eagles 2026: How the Season Got Away',
             'excerpt' => 'A 2-0 start, seven straight losses and one great Thanksgiving. Looking back at a hard year for the Birds, with two games left.',
             'date'    => '2026-12-29 05:05:00', // Just after midnight here, so it doesn't take over the homepage.
+        ),
+        'your-first-row-home-renovation-what-nobody-tells-you' => array(
+            'was'     => 'Your Walls Are Probably Load-Bearing',
+            'excerpt' => 'What’s holding up the house, what your neighbor needs to know and which jobs need a permit. Six things to sort out before the first wall comes down.',
+        ),
+        'facade-of-the-week-2-a-fishtown-ironfront' => array(
+            'was'     => 'there are at least four ironfront buildings',
+            'excerpt' => 'At Frankford and Wildey, an 1850s mill is wearing iron at street level. Here’s how to read it, and where to find whole buildings made of the stuff.',
+        ),
+        'the-rooftop-deck-guide-permits-drainage-design' => array(
+            'was'     => 'The guardrail must be at least 42 inches high',
+            'excerpt' => 'A view, a breeze and a lot of rules. Here’s what to check before anyone carries lumber up the stairs, from permits to the drain you can’t see.',
+        ),
+        'neighborhood-market-snapshot-may-2026' => array(
+            'was'     => 'running in the high-6-percent range',
+            'excerpt' => 'We went through the city’s deed records to see what row homes really sold for this spring, from Graduate Hospital to Kensington to the Northeast.',
+        ),
+        'preservation-watch-threatened-row-home-blocks-in-2026' => array(
+            'was'     => 'The Kensington Industrial Corridor (KIC)',
+            'excerpt' => 'Three houses on Cherry Street, one on Viola and a beauty on West Girard. Where the year’s row home fights stand, and how to help with the next one.',
+        ),
+        'the-party-wall-problem-a-row-home-owners-legal-guide' => array(
+            'was'     => 'Pennsylvania does not have a comprehensive party wall statute',
+            'excerpt' => 'You share a wall with your neighbor. Here’s what they can do to it, when they have to tell you first and where to get help if it goes wrong.',
+        ),
+        'facade-of-the-week-3-the-brownstones-of-strawberry-mansion' => array(
+            'was'     => 'is one of the finest intact examples',
+            'slug'    => 'facade-of-the-week-3-a-strawberry-mansion-row',
+            'title'   => 'Facade of the Week #3: A Strawberry Mansion Row With a Famous Address',
+            'excerpt' => 'Six houses, two designs and a rhythm you can see from the park. John Coltrane bought one of them in 1952.',
+            'caption' => 'AI-generated image. It doesn’t show the actual house',
+        ),
+        'row-home-archive-2-northern-liberties-before-the-boom' => array(
+            'was'     => 'which operated on American Street from 1860 until 1987',
+            'excerpt' => 'Before the restaurants and the dog park, there were tanneries, a giant brewery and a lot of churches. You can still find pieces of all of it.',
         ),
     );
 }

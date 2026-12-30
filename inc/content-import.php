@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ROWHOME_CONTENT_VERSION', 7 ); // 2: photos for the older posts. 3: demo posts hidden. 4: demo posts rewritten. 5: seven posts corrected. 6: 14 unconfirmed posts hidden. 7: those 14 replaced.
+define( 'ROWHOME_CONTENT_VERSION', 8 ); // 2: photos for the older posts. 3: demo posts hidden. 4: demo posts rewritten. 5: seven posts corrected. 6: 14 unconfirmed posts hidden. 7: those 14 replaced. 8: eight more posts corrected.
 
 require_once get_template_directory() . '/inc/content/items.php';
 
