@@ -52,11 +52,14 @@ function rowhome_ad_shapes() {
     );
 }
 
+/** RowHome's AdSense account, used until something is saved under Ads > Google and networks. Not a secret: it's in every page's code. */
+define( 'ROWHOME_ADSENSE_PUBLISHER', 'pub-6329830361302081' );
+
 /** Saved settings, with every key present. A publisher ID in wp-config.php still works. */
 function rowhome_ad_settings() {
     $s = wp_parse_args(
         (array) get_option( 'rowhome_ads', array() ),
-        array( 'publisher' => '', 'units' => array(), 'codes' => array(), 'head' => '', 'adstxt' => '' )
+        array( 'publisher' => ROWHOME_ADSENSE_PUBLISHER, 'units' => array(), 'codes' => array(), 'head' => '', 'adstxt' => '' )
     );
     if ( ! $s['publisher'] && defined( 'GOOGLE_ADSENSE_PUBLISHER_ID' ) ) {
         $s['publisher'] = rowhome_ad_clean_publisher( GOOGLE_ADSENSE_PUBLISHER_ID );
