@@ -13,13 +13,14 @@ if (!defined('ABSPATH')) {
 
 // Theme version — bump to bust caches on deploy.
 if (!defined('ROWHOME_THEME_VERSION')) {
-    define('ROWHOME_THEME_VERSION', '2.6.3');
+    define('ROWHOME_THEME_VERSION', '2.6.4');
 }
 
 // Homepage + shared helpers (cards, ribbons, departments, ads).
 require_once get_template_directory() . '/inc/homepage-helpers.php';
 require_once get_template_directory() . '/inc/sections.php';
 require_once get_template_directory() . '/inc/unfinished.php';
+require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/ads.php';
 require_once get_template_directory() . '/inc/content-import.php';
 
@@ -992,6 +993,10 @@ function rowhome_magazine_seo_meta() {
     } else {
         $title       = $site_name;
         $description = $site_desc;
+    }
+
+    if ( ! is_search() && ! is_404() ) {
+        $description = rowhome_describe( get_queried_object() ); // inc/seo.php
     }
 
     $title       = esc_attr( $title );
