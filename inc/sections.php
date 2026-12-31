@@ -104,6 +104,27 @@ function rowhome_magazine_seed_sections() {
 }
 add_action( 'admin_init', 'rowhome_magazine_seed_sections' );
 
+/** ID of the published Section Landing page that shows a department, or 0. */
+function rowhome_section_page( $slug ) {
+    static $pages = null;
+    if ( null === $pages ) {
+        $pages = array();
+        foreach ( get_posts( array(
+            'post_type'      => 'page',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'orderby'        => 'ID',
+            'order'          => 'ASC',
+            'meta_key'       => '_wp_page_template',
+            'meta_value'     => 'template-section.php',
+        ) ) as $page ) {
+            $pages += array( rowhome_section_page_slug( $page->ID ) => $page->ID ); // The oldest page wins.
+        }
+        unset( $pages[''] );
+    }
+    return isset( $pages[ $slug ] ) ? $pages[ $slug ] : 0;
+}
+
 /**
  * Landing URL for a department: the Section Landing page when one exists
  * (e.g. /life/), otherwise the term archive (taxonomy-department_category.php).
@@ -114,24 +135,8 @@ function rowhome_dept_url( $slug ) {
         return $cache[ $slug ];
     }
 
-    $url = '';
-    foreach ( rowhome_sections() as $s ) {
-        if ( $s['slug'] === $slug && ! empty( $s['page'] ) ) {
-            $pages = get_posts( array( 'post_type' => 'page', 'name' => $s['page'], 'post_status' => 'publish', 'posts_per_page' => 1 ) );
-            if ( $pages ) {
-                $url = get_permalink( $pages[0] );
-            }
-            break;
-        }
-    }
-    if ( ! $url ) {
-        // Legacy convention: page slug == term slug without the dept- prefix.
-        $bare  = preg_replace( '/^dept-/', '', $slug );
-        $pages = get_posts( array( 'post_type' => 'page', 'name' => $bare, 'post_status' => 'publish', 'posts_per_page' => 1 ) );
-        if ( $pages && get_post_meta( $pages[0]->ID, '_wp_page_template', true ) === 'template-section.php' ) {
-            $url = get_permalink( $pages[0] );
-        }
-    }
+    $page = rowhome_section_page( $slug );
+    $url  = $page ? get_permalink( $page ) : '';
     if ( ! $url ) {
         $term = get_term_by( 'slug', $slug, 'department_category' );
         if ( $term && ! is_wp_error( $term ) ) {

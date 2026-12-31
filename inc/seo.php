@@ -1,7 +1,8 @@
 <?php
 /**
- * Meta descriptions: the short summary search engines show under a page's title.
+ * What search engines see: page descriptions, one address per section, and which lists to skip.
  *
+ * Meta descriptions are the short summary shown under a page's title in search results.
  * Yoast SEO prints the tag, but only when it has text. This file supplies the text when nobody has
  * written one in Yoast. In order of preference:
  *
@@ -135,4 +136,56 @@ add_filter( 'wpseo_metadesc', function ( $description, $presentation = null ) {
         return rowhome_describe( get_post( $page->object_id ) );
     }
     return rowhome_describe( 'term' === $page->object_type ? get_term( $page->object_id ) : null );
+}, 10, 2 );
+
+/**
+ * One address per section. A department with a Section Landing page shows the same stories there
+ * (/menu/) as in its archive (/department_category/dept-menu/), so the archive forwards to the page.
+ * Departments without a page keep their archive. Feeds stay where they are.
+ */
+add_action( 'template_redirect', function () {
+    if ( ! is_tax( 'department_category' ) || is_feed() ) {
+        return;
+    }
+    $page = rowhome_section_page( get_queried_object()->slug );
+    if ( ! $page ) {
+        return;
+    }
+    // Keep campaign tags and the like, but not the arguments that ask for the archive.
+    wp_parse_str( isset( $_SERVER['QUERY_STRING'] ) ? $_SERVER['QUERY_STRING'] : '', $args );
+    $args = array_diff_key( $args, array_flip( array( 'department_category', 'taxonomy', 'term', 'paged' ) ) );
+    wp_safe_redirect( add_query_arg( urlencode_deep( $args ), get_permalink( $page ) ), 301 );
+    exit;
+} );
+
+/** "Uncategorized" lists nearly every story, so it isn't a useful search result. */
+add_filter( 'wp_robots', function ( $robots ) {
+    return is_category( 'uncategorized' ) ? array_merge( $robots, array( 'noindex' => true, 'follow' => true ) ) : $robots;
+} );
+
+/** Terms that forward elsewhere or are hidden from search engines, for the sitemap to leave out. */
+function rowhome_unlisted_term_ids() {
+    $terms = array( get_term_by( 'slug', 'uncategorized', 'category' ) );
+    foreach ( (array) get_terms( array( 'taxonomy' => 'department_category', 'hide_empty' => false ) ) as $term ) {
+        if ( $term instanceof WP_Term && rowhome_section_page( $term->slug ) ) {
+            $terms[] = $term;
+        }
+    }
+    return wp_list_pluck( array_filter( $terms ), 'term_id' );
+}
+add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', function ( $ids ) {
+    return array_merge( (array) $ids, rowhome_unlisted_term_ids() );
+} );
+add_filter( 'wp_sitemaps_taxonomies_query_args', function ( $args ) {
+    $args['exclude'] = array_merge( isset( $args['exclude'] ) ? (array) $args['exclude'] : array(), rowhome_unlisted_term_ids() );
+    return $args;
+} );
+
+/** An empty sitemap reads as an error, so list categories only once a real one has stories. */
+add_filter( 'wpseo_sitemap_exclude_taxonomy', function ( $exclude, $taxonomy ) {
+    return $exclude || ( 'category' === $taxonomy && ! get_terms( array(
+        'taxonomy' => 'category',
+        'exclude'  => rowhome_unlisted_term_ids(),
+        'fields'   => 'ids',
+    ) ) );
 }, 10, 2 );
