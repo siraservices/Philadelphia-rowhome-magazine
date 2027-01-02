@@ -250,6 +250,9 @@ body.rh-discover-open { overflow: hidden; }
 .rh-hero__bar .rh-philly { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .rh-hero + .rh-container { padding-top: 30px; }
 
+/* Who we are */
+.rh-intro { max-width: 860px; margin: 0 auto 36px; font-family: var(--rh-body); font-size: 21px; line-height: 1.5; color: var(--rh-ink-2); text-align: center; text-wrap: pretty; }
+
 /* Life + Hotspots with shared skyscraper */
 .rh-with-sky { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 0 var(--rh-card-gap-col); margin-bottom: var(--rh-section-gap); }
 .rh-with-sky__ad { position: relative; padding-left: 0; }
@@ -429,6 +432,7 @@ body.rh-discover-open { overflow: hidden; }
     .rh-hero__media { aspect-ratio: 4 / 3; }
     .rh-hero__overlay { padding: 18px; }
     .rh-hero__byline { font-size: 11px; }
+    .rh-intro { font-size: 18px; text-align: left; margin-bottom: 30px; }
     .rh-philly { width: 62px; height: 62px; }
     .rh-philly__text { font-size: 19px; }
     .rh-sec-head__title { font-size: 22px; }

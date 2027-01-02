@@ -70,6 +70,9 @@ $exclude   = $cover_id ? array( $cover_id ) : array();
 
     <div class="rh-container">
 
+        <!-- Who we are — facts from the About page -->
+        <p class="rh-intro">Since 2004, Philadelphia RowHome Magazine has told the story of life in this city, one block at a time. Founded by sisters Dawn and Dorette, we&rsquo;re a quarterly print magazine with more than 20,000 readers. Our stories run River to River, from South Philadelphia to the Jersey Shore.</p>
+
         <!-- 4 + 5. LIFE and HOT SPOTS share a skyscraper ad -->
         <div class="rh-with-sky">
             <div class="rh-with-sky__main">

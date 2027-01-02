@@ -27,6 +27,9 @@ const ROWHOME_DESC_MAX = 160;
 /** For the homepage and anything not covered below. */
 const ROWHOME_DESC_SITE = 'Philadelphia RowHome Magazine tells the story of the city one block at a time: neighborhoods, row homes, food, real estate, arts and the people next door.';
 
+/** The homepage's title in search results. */
+const ROWHOME_TITLE_HOME = 'Philadelphia RowHome Magazine | Row Homes & City Life';
+
 /** Descriptions by department or category slug. */
 function rowhome_section_descriptions() {
     return array(
@@ -137,6 +140,26 @@ add_filter( 'wpseo_metadesc', function ( $description, $presentation = null ) {
     }
     return rowhome_describe( 'term' === $page->object_type ? get_term( $page->object_id ) : null );
 }, 10, 2 );
+
+/**
+ * The homepage's search title, in place of Yoast's "Home - Philadelphia RowHome Magazine". A title
+ * written in the page's own Yoast box wins. The title shown when the page is shared follows it.
+ */
+function rowhome_home_title( $title, $presentation = null ) {
+    $home = (int) get_option( 'page_on_front' );
+    if ( ! $home || empty( $presentation->model ) || 'post' !== $presentation->model->object_type || $home !== (int) $presentation->model->object_id ) {
+        return $title;
+    }
+    $box = 'wpseo_opengraph_title' === current_filter() ? array( '_yoast_wpseo_title', '_yoast_wpseo_opengraph-title' ) : array( '_yoast_wpseo_title' );
+    foreach ( $box as $key ) {
+        if ( '' !== trim( (string) get_post_meta( $home, $key, true ) ) ) {
+            return $title;
+        }
+    }
+    return ROWHOME_TITLE_HOME;
+}
+add_filter( 'wpseo_title', 'rowhome_home_title', 10, 2 );
+add_filter( 'wpseo_opengraph_title', 'rowhome_home_title', 10, 2 );
 
 /**
  * One address per section. A department with a Section Landing page shows the same stories there
