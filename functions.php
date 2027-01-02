@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 
 // Theme version — bump to bust caches on deploy.
 if (!defined('ROWHOME_THEME_VERSION')) {
-    define('ROWHOME_THEME_VERSION', '2.6.6');
+    define('ROWHOME_THEME_VERSION', '2.6.7');
 }
 
 // Homepage + shared helpers (cards, ribbons, departments, ads).

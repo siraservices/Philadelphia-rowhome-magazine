@@ -380,7 +380,8 @@ add_action( 'admin_init', 'rowhome_magazine_import_content', 20 ); // After the 
 
 /**
  * Clear the page cache once after each theme release. Otherwise visitors keep getting pages built
- * by the old templates. Does nothing when LiteSpeed Cache isn't installed.
+ * by the old templates. Does nothing when LiteSpeed Cache isn't installed. Runs on the first page
+ * WordPress builds after the release, for a visitor or in the admin, so it doesn't wait for a sign-in.
  */
 function rowhome_magazine_purge_after_release() {
     if ( get_option( 'rowhome_released_version' ) === ROWHOME_THEME_VERSION ) {
@@ -390,6 +391,7 @@ function rowhome_magazine_purge_after_release() {
     do_action( 'litespeed_purge_all' );
 }
 add_action( 'admin_init', 'rowhome_magazine_purge_after_release', 30 );
+add_action( 'wp', 'rowhome_magazine_purge_after_release' );
 
 /** Tell administrators if the import is stuck. */
 function rowhome_content_notice() {
